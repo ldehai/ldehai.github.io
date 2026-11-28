@@ -1,0 +1,148 @@
+import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { build } from '../src/build.ts';
+import { escapeHtml, html, raw } from '../src/lib/html.ts';
+import { parseFrontMatter } from '../src/lib/markdown.ts';
+import { DEMO_PARAGRAPHS, DEMO_WORDS, parseDemoParagraph } from '../src/pages/linguamark-data.ts';
+
+/** Permalinks the old Jekyll site served; they are linked from elsewhere and must keep working */
+const LEGACY_POST_URLS = [
+  '/2013/06/13/ios-app-database-version-control.html',
+  '/2013/07/15/free-design.html',
+  '/2013/09/22/pyinstaller-matplotlib-scipy.html',
+  '/2013/11/02/file-already-exists-but-should-not-pyconfig.html',
+  '/2013/11/08/how-framer-works.html',
+  '/2013/11/12/embedded-image-with-base64.html',
+  '/2015/10/18/ios-beginner-guide.html',
+  '/2015/10/20/android-support-library.html',
+  '/2015/11/03/mongodb-introduction.html',
+  '/2016/11/30/write-with-gitbook.html',
+  '/2017/05/13/how-to-use-mydocument.html',
+  '/2018/04/15/qiniu-imageinfo-avinfo.html',
+];
+
+let out: string;
+let htmlFiles: string[];
+
+function walk(dir: string): string[] {
+  return readdirSync(dir).flatMap((name) => {
+    const full = path.join(dir, name);
+    return statSync(full).isDirectory() ? walk(full) : [full];
+  });
+}
+
+const read = (rel: string) => readFileSync(path.join(out, rel), 'utf8');
+
+/** Resolves a root-relative URL the way GitHub Pages does (directory → index.html) */
+function resolves(urlPath: string): boolean {
+  const clean = decodeURIComponent(urlPath.split(/[?#]/)[0]);
+  const file = path.join(out, clean);
+  if (clean.endsWith('/')) return existsSync(path.join(file, 'index.html'));
+  return existsSync(file) && statSync(file).isFile();
+}
+
+beforeAll(async () => {
+  out = mkdtempSync(path.join(os.tmpdir(), 'site-test-'));
+  await build(out);
+  htmlFiles = walk(out).filter((f) => f.endsWith('.html'));
+});
+
+afterAll(() => rmSync(out, { recursive: true, force: true }));
+
+describe('build output', () => {
+  test('keeps every old Jekyll post URL', () => {
+    for (const url of LEGACY_POST_URLS) expect(resolves(url)).toBe(true);
+  });
+
+  test('has the main pages, 404, CNAME, feed and sitemap', () => {
+    for (const p of ['/', '/works/', '/works/linguamark/', '/blog/', '/about/', '/404.html', '/feed.xml', '/sitemap.xml']) {
+      expect(resolves(p)).toBe(true);
+    }
+    expect(read('CNAME').trim()).toBe('ldehai.com');
+  });
+
+  test('no broken internal links or image sources', () => {
+    const broken: string[] = [];
+    for (const file of htmlFiles) {
+      const page = readFileSync(file, 'utf8');
+      for (const m of page.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
+        if (m[1].startsWith('//')) continue;
+        if (!resolves(m[1])) broken.push(`${path.relative(out, file)} → ${m[1]}`);
+      }
+    }
+    expect(broken).toEqual([]);
+  });
+
+  test('every page has lang, a title, a description and exactly one h1', () => {
+    for (const file of htmlFiles) {
+      const page = readFileSync(file, 'utf8');
+      const where = path.relative(out, file);
+      expect(page, where).toContain('<html lang="zh-CN">');
+      expect(/<title>[^<]+<\/title>/.test(page), where).toBe(true);
+      expect(/<meta name="description" content="[^"]+">/.test(page), where).toBe(true);
+      expect((page.match(/<h1[\s>]/g) ?? []).length, where).toBe(1);
+    }
+  });
+
+  test('no Jekyll/Liquid leftovers in rendered pages', () => {
+    for (const file of htmlFiles) {
+      const page = readFileSync(file, 'utf8');
+      expect(page.includes('{%') || page.includes('{{'), path.relative(out, file)).toBe(false);
+    }
+  });
+
+  test('Atom feed lists every post with absolute https URLs', () => {
+    const feed = read('feed.xml');
+    expect((feed.match(/<entry>/g) ?? []).length).toBe(LEGACY_POST_URLS.length);
+    for (const m of feed.matchAll(/<link href="([^"]+)"/g)) expect(m[1].startsWith('https://ldehai.com/')).toBe(true);
+    expect(feed).not.toMatch(/src=&quot;\/(?!\/)/);
+  });
+
+  test('sitemap covers pages but not the 404 page', () => {
+    const map = read('sitemap.xml');
+    expect(map).toContain('<loc>https://ldehai.com/works/linguamark/</loc>');
+    expect(map).toContain('<loc>https://ldehai.com/2018/04/15/qiniu-imageinfo-avinfo.html</loc>');
+    expect(map).not.toContain('404');
+  });
+
+  test('product page ships its demo script and screenshots', () => {
+    const page = read('works/linguamark/index.html');
+    expect(page).toContain('/scripts/linguamark-demo.js');
+    expect(resolves('/scripts/linguamark-demo.js')).toBe(true);
+    expect((page.match(/class="lm-shot/g) ?? []).length).toBeGreaterThanOrEqual(4);
+  });
+});
+
+describe('LinguaMark demo data', () => {
+  test('every marked word has a dictionary entry', () => {
+    for (const p of DEMO_PARAGRAPHS) {
+      for (const seg of parseDemoParagraph(p.en)) {
+        if ('key' in seg) expect(DEMO_WORDS[seg.key], seg.key).toBeDefined();
+      }
+    }
+  });
+
+  test('inflected surfaces map to their dictionary form', () => {
+    const segs = parseDemoParagraph('the decision [[gave rise to|give rise to]] widespread');
+    expect(segs).toEqual([{ text: 'the decision ' }, { surface: 'gave rise to', key: 'give rise to' }, { text: ' widespread' }]);
+  });
+});
+
+describe('templating helpers', () => {
+  test('html`` escapes values but keeps nested html and raw()', () => {
+    const name = '<script>"x"</script>';
+    expect(html`<p>${name}</p>`.toString()).toBe('<p>&lt;script&gt;&quot;x&quot;&lt;/script&gt;</p>');
+    expect(html`<div>${html`<b>${'a&b'}</b>`}${raw('<i>ok</i>')}</div>`.toString()).toBe('<div><b>a&amp;b</b><i>ok</i></div>');
+    expect(escapeHtml(`'`)).toBe('&#39;');
+  });
+
+  test('front matter parsing handles quoted values and missing blocks', () => {
+    const { data, body } = parseFrontMatter('---\ntitle:  "七牛云"\ndate: 2018-04-15 15:50:00\n---\n正文');
+    expect(data.title).toBe('七牛云');
+    expect(data.date).toBe('2018-04-15 15:50:00');
+    expect(body).toBe('正文');
+    expect(parseFrontMatter('no front matter').body).toBe('no front matter');
+  });
+});
