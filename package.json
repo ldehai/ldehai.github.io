@@ -1,0 +1,21 @@
+{
+  "name": "ldehai-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun src/build.ts",
+    "dev": "bun src/dev.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "check": "tsc --noEmit && bun test"
+  },
+  "dependencies": {
+    "highlight.js": "^11.12.0",
+    "marked": "^18.3.0",
+    "marked-highlight": "^2.2.4"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "typescript": "^7.0.2"
+  }
+}

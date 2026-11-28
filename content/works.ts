@@ -1,0 +1,58 @@
+/**
+ * Works shown on the home page and /works/. A work with `page` gets its own product page under
+ * /works/<id>/ (see src/pages/); otherwise `link` (if any) is used.
+ */
+export interface Work {
+  id: string;
+  name: string;
+  /** One sentence saying what it does, in the user's terms */
+  summary: string;
+  kind: string;
+  /** Spec rows shown as a small data table; keep values factual */
+  specs: Array<[label: string, value: string]>;
+  status: '开发中' | '已发布' | '已归档';
+  /** The work's own brand color, used as its marker on the neutral site */
+  color: string;
+  page?: boolean;
+  link?: { href: string; label: string };
+}
+
+export const works: Work[] = [
+  {
+    id: 'linguamark',
+    name: 'LinguaMark',
+    summary: '读英文网页时，把译文和生词释义放在原文旁边，顺手攒下带原句的生词本。',
+    kind: '浏览器插件',
+    specs: [
+      ['平台', 'Chrome / Edge'],
+      ['技术', 'TypeScript, Manifest V3, DeepSeek API'],
+    ],
+    status: '开发中',
+    color: '#a0523c',
+  },
+  {
+    id: 'mikago',
+    name: 'miKago',
+    summary: '用 Go 写的分布式消息中间件，兼容 Kafka 协议，内置 Raft 共识，不依赖任何外部组件。',
+    kind: '基础设施',
+    specs: [
+      ['语言', 'Go'],
+      ['特点', 'Kafka 兼容, Raft, 零外部依赖'],
+    ],
+    status: '开发中',
+    color: '#0f6e7a',
+    link: { href: 'https://github.com/ldehai/miKago', label: '在 GitHub 查看源码' },
+  },
+  {
+    id: 'frenchear',
+    name: 'FrenchEar 法语耳朵',
+    summary: '靠听学加拿大法语：句子自动朗读，逐词和搭配重复，再替换人称、宾语和形容词组成新句子，碎片时间不看屏幕也能练。',
+    kind: 'iOS App',
+    specs: [
+      ['平台', 'iOS'],
+      ['内容', '加拿大法语日常对话'],
+    ],
+    status: '开发中',
+    color: '#3a5a9b',
+  },
+];
