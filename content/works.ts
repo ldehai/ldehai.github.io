@@ -32,6 +32,19 @@ export const works: Work[] = [
     page: true,
   },
   {
+    id: 'vessel',
+    name: 'vessel',
+    summary: '给 AI Agent 用的沙箱运行时：每个沙箱是一台 microVM，从预热好的快照恢复会话只要几十毫秒，还能把正在运行的沙箱 fork 成多个分支。',
+    kind: 'Agent 沙箱',
+    specs: [
+      ['语言', 'Go'],
+      ['接入', 'Kubernetes, REST / Python SDK, 兼容 E2B SDK'],
+    ],
+    status: '开发中',
+    color: '#5f4b8b',
+    link: { href: 'https://github.com/ldehai/vessel', label: '在 GitHub 查看源码' },
+  },
+  {
     id: 'mikago',
     name: 'miKago',
     summary: '用 Go 写的分布式消息中间件，兼容 Kafka 协议，内置 Raft 共识，不依赖任何外部组件。',
