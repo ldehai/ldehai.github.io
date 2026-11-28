@@ -29,6 +29,7 @@ export const works: Work[] = [
     ],
     status: '开发中',
     color: '#a0523c',
+    page: true,
   },
   {
     id: 'mikago',

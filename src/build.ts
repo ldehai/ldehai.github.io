@@ -7,6 +7,7 @@ import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { works } from '../content/works.ts';
 import { loadMarkdownPage, loadPosts } from './lib/content.ts';
+import { linguamarkPage } from './pages/linguamark.ts';
 import { atomFeed, sitemap } from './templates/feeds.ts';
 import { aboutPage, blogPage, homePage, notFoundPage, postPage, worksPage } from './templates/pages.ts';
 
@@ -38,10 +39,22 @@ export async function build(outDir = path.join(ROOT, 'dist')): Promise<BuildResu
 
   write('/', homePage(works, posts).toString());
   write('/works/', worksPage(works).toString());
+  write('/works/linguamark/', linguamarkPage().toString());
   write('/blog/', blogPage(posts).toString());
   posts.forEach((post, i) => write(post.url, postPage(post, posts[i - 1], posts[i + 1]).toString()));
   write('/about/', aboutPage(loadMarkdownPage(path.join(ROOT, 'content/about.md')).html).toString());
   write('/404.html', notFoundPage().toString());
+
+  // Browser scripts are written in TS and bundled per page
+  const bundle = await Bun.build({
+    entrypoints: [path.join(ROOT, 'src/client/linguamark-demo.ts')],
+    outdir: path.join(outDir, 'scripts'),
+    target: 'browser',
+    minify: true,
+  });
+  if (!bundle.success) {
+    throw new AggregateError(bundle.logs, 'client bundle failed');
+  }
 
   writeFileSync(path.join(outDir, 'feed.xml'), atomFeed(posts));
   writeFileSync(
