@@ -57,7 +57,7 @@ describe('build output', () => {
   });
 
   test('has the main pages, 404, CNAME, feed and sitemap', () => {
-    for (const p of ['/', '/works/', '/works/linguamark/', '/works/vessel/', '/works/mikago/', '/blog/', '/about/', '/404.html', '/feed.xml', '/sitemap.xml']) {
+    for (const p of ['/', '/works/', '/works/linguamark/', '/works/linguamark/privacy/', '/works/vessel/', '/works/mikago/', '/blog/', '/about/', '/404.html', '/feed.xml', '/sitemap.xml']) {
       expect(resolves(p)).toBe(true);
     }
     expect(read('CNAME').trim()).toBe('ldehai.com');
@@ -115,6 +115,14 @@ describe('build output', () => {
     expect(page).toContain('/scripts/linguamark-demo.js');
     expect(resolves('/scripts/linguamark-demo.js')).toBe(true);
     expect((page.match(/class="lm-shot/g) ?? []).length).toBeGreaterThanOrEqual(4);
+  });
+
+  test('LinguaMark privacy policy is public and linked from the product page', () => {
+    const privacy = read('works/linguamark/privacy/index.html');
+    expect(privacy).toContain('Privacy Policy');
+    expect(privacy).toContain('chrome.storage.local');
+    expect(read('works/linguamark/index.html')).toContain('href="/works/linguamark/privacy/"');
+    expect(read('sitemap.xml')).toContain('<loc>https://ldehai.com/works/linguamark/privacy/</loc>');
   });
 
   test('miKago and vessel pages are linked from /works/ and ship their recordings', () => {

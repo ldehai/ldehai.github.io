@@ -1,4 +1,4 @@
-import { html, type SafeHtml } from '../lib/html.ts';
+import { html, raw, type SafeHtml } from '../lib/html.ts';
 import { site } from '../site.ts';
 import { layout } from '../templates/layout.ts';
 import { DEMO_PARAGRAPHS, DEMO_WORDS, parseDemoParagraph } from './linguamark-data.ts';
@@ -47,7 +47,7 @@ export function linguamarkPage(): SafeHtml {
   <p class="lm-crumb"><a href="/works/">作品</a></p>
   <h1 class="lm-title">LinguaMark</h1>
   <p class="lm-lede">读英文网页时，把译文和生词释义放在原文旁边。</p>
-  <p class="lm-sub">Chrome 和 Edge 浏览器插件，用 DeepSeek 按上下文翻译。目前还在开发中，暂未上架应用商店。</p>
+  <p class="lm-sub">Chrome 和 Edge 浏览器插件。装好就能用免费翻译，也可以接入 DeepSeek、Gemini 等大模型按上下文翻译。目前还在开发中，暂未上架应用商店。</p>
 </section>
 
 <section class="wrap lm-demo-wrap" aria-label="LinguaMark 演示">
@@ -94,7 +94,7 @@ export function linguamarkPage(): SafeHtml {
     <dl class="lm-modes-list">
       <div><dt>关闭</dt><dd>页面保持原样，只在你选中文字时提供翻译。</dd></div>
       <div><dt>双语</dt><dd>每段英文下面跟一段译文，生词和固定短语画上下划线。</dd></div>
-      <div><dt>伴读</dt><dd>不出整段译文，只在生词后面写两三个字的释义。本地词库先给出常用义，DeepSeek 再按上下文修正多义词。</dd></div>
+      <div><dt>伴读</dt><dd>不出整段译文，只在生词后面写两三个字的释义。本地词库先给出常用义；接入大模型后，再按上下文修正多义词。</dd></div>
     </dl>
     <p>刷新页面后保持这一页的读法；常看的网站可以设成每次打开都自动开启。</p>
   </div>
@@ -164,10 +164,10 @@ export function linguamarkPage(): SafeHtml {
 <section class="wrap lm-section lm-section-plain">
   <div class="lm-text">
     <h2>数据留在你的浏览器里</h2>
-    <p>不需要注册账号，也没有 LinguaMark 自己的服务器。</p>
+    <p>不需要注册账号，也没有 LinguaMark 自己的服务器。完整说明见<a href="/works/linguamark/privacy/">隐私政策</a>。</p>
   </div>
   <dl class="lm-facts">
-    <div><dt>API Key</dt><dd>只保存在浏览器本地。需要翻译的文字由浏览器直接发给 DeepSeek。</dd></div>
+    <div><dt>翻译请求</dt><dd>没填 Key 时用免费翻译；填了 Key，要翻译的文字由浏览器直接发给你选的服务商。Key 只保存在浏览器本地。</dd></div>
     <div><dt>生词本</dt><dd>收藏的词、原句和来源都存在浏览器本地数据库里。</dd></div>
     <div><dt>翻译缓存</dt><dd>翻译过的段落缓存在本地，同一段不会重复请求。</dd></div>
   </dl>
@@ -180,5 +180,23 @@ export function linguamarkPage(): SafeHtml {
   </div>
 </section>
 `
+  );
+}
+
+/** Privacy policy, linked from the store listings. Source text: PRIVACY.md in the extension repo. */
+export function linguamarkPrivacyPage(bodyHtml: string): SafeHtml {
+  return layout(
+    {
+      path: '/works/linguamark/privacy/',
+      title: 'LinguaMark 隐私政策',
+      description: 'LinguaMark 浏览器插件的隐私政策：数据只存在浏览器本地，没有开发者服务器，不收集统计数据。',
+      section: '/works/',
+    },
+    html`
+<article class="wrap post">
+  <p class="lm-privacy-crumb"><a href="/works/linguamark/">LinguaMark</a></p>
+  <header class="post-header"><h1>LinguaMark 隐私政策 / Privacy Policy</h1></header>
+  <div class="prose">${raw(bodyHtml)}</div>
+</article>`
   );
 }
