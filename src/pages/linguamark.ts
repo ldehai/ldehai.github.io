@@ -1,4 +1,4 @@
-import { html, type SafeHtml } from '../lib/html.ts';
+import { html, raw, type SafeHtml } from '../lib/html.ts';
 import { site } from '../site.ts';
 import { layout } from '../templates/layout.ts';
 import { DEMO_PARAGRAPHS, DEMO_WORDS, parseDemoParagraph } from './linguamark-data.ts';
@@ -164,7 +164,7 @@ export function linguamarkPage(): SafeHtml {
 <section class="wrap lm-section lm-section-plain">
   <div class="lm-text">
     <h2>数据留在你的浏览器里</h2>
-    <p>不需要注册账号，也没有 LinguaMark 自己的服务器。</p>
+    <p>不需要注册账号，也没有 LinguaMark 自己的服务器。完整说明见<a href="/works/linguamark/privacy/">隐私政策</a>。</p>
   </div>
   <dl class="lm-facts">
     <div><dt>翻译请求</dt><dd>没填 Key 时用免费翻译；填了 Key，要翻译的文字由浏览器直接发给你选的服务商。Key 只保存在浏览器本地。</dd></div>
@@ -183,3 +183,20 @@ export function linguamarkPage(): SafeHtml {
   );
 }
 
+/** Privacy policy, linked from the store listings. Source text: PRIVACY.md in the extension repo. */
+export function linguamarkPrivacyPage(bodyHtml: string): SafeHtml {
+  return layout(
+    {
+      path: '/works/linguamark/privacy/',
+      title: 'LinguaMark 隐私政策',
+      description: 'LinguaMark 浏览器插件的隐私政策：数据只存在浏览器本地，没有开发者服务器，不收集统计数据。',
+      section: '/works/',
+    },
+    html`
+<article class="wrap post">
+  <p class="lm-privacy-crumb"><a href="/works/linguamark/">LinguaMark</a></p>
+  <header class="post-header"><h1>LinguaMark 隐私政策 / Privacy Policy</h1></header>
+  <div class="prose">${raw(bodyHtml)}</div>
+</article>`
+  );
+}
