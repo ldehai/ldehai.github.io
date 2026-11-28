@@ -23,7 +23,6 @@ self.ESImage = imgBase64.GetImage()#.Scale(22,24)
 
 #把上一步生成的图片加到控件上去
 self.imageCtrl =    wx.StaticBitmap(self.RightPanel,wx.ID_ANY,wx.BitmapFromImage(self.ESImage))
-</code></pre>
 ```
 
 那么怎么把一个图片用Base64编码呢，请看:
