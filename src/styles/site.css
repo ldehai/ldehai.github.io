@@ -224,6 +224,7 @@ h3 {
 
 .page-lede {
   margin: 0;
+  text-wrap: pretty;
   max-width: var(--measure);
   color: var(--graphite);
 }
@@ -279,6 +280,7 @@ h3 {
 .work-summary {
   margin: 0;
   max-width: var(--measure);
+  text-wrap: pretty;
 }
 
 .work-specs {
