@@ -42,6 +42,7 @@ export const works: Work[] = [
     ],
     status: '开发中',
     color: '#5f4b8b',
+    page: true,
     link: { href: 'https://github.com/ldehai/vessel', label: '在 GitHub 查看源码' },
   },
   {
@@ -55,6 +56,7 @@ export const works: Work[] = [
     ],
     status: '开发中',
     color: '#0f6e7a',
+    page: true,
     link: { href: 'https://github.com/ldehai/miKago', label: '在 GitHub 查看源码' },
   },
   {

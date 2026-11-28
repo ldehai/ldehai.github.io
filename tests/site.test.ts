@@ -57,7 +57,7 @@ describe('build output', () => {
   });
 
   test('has the main pages, 404, CNAME, feed and sitemap', () => {
-    for (const p of ['/', '/works/', '/works/linguamark/', '/blog/', '/about/', '/404.html', '/feed.xml', '/sitemap.xml']) {
+    for (const p of ['/', '/works/', '/works/linguamark/', '/works/vessel/', '/works/mikago/', '/blog/', '/about/', '/404.html', '/feed.xml', '/sitemap.xml']) {
       expect(resolves(p)).toBe(true);
     }
     expect(read('CNAME').trim()).toBe('ldehai.com');
@@ -69,6 +69,9 @@ describe('build output', () => {
       const page = readFileSync(file, 'utf8');
       for (const m of page.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
         if (m[1].startsWith('//')) continue;
+        if (!resolves(m[1])) broken.push(`${path.relative(out, file)} → ${m[1]}`);
+      }
+      for (const m of page.matchAll(/srcset="(\/[^"\s]*)/g)) {
         if (!resolves(m[1])) broken.push(`${path.relative(out, file)} → ${m[1]}`);
       }
     }
@@ -102,7 +105,7 @@ describe('build output', () => {
 
   test('sitemap covers pages but not the 404 page', () => {
     const map = read('sitemap.xml');
-    expect(map).toContain('<loc>https://ldehai.com/works/linguamark/</loc>');
+    for (const id of ['linguamark', 'vessel', 'mikago']) expect(map).toContain(`<loc>https://ldehai.com/works/${id}/</loc>`);
     expect(map).toContain('<loc>https://ldehai.com/2018/04/15/qiniu-imageinfo-avinfo.html</loc>');
     expect(map).not.toContain('404');
   });
@@ -112,6 +115,20 @@ describe('build output', () => {
     expect(page).toContain('/scripts/linguamark-demo.js');
     expect(resolves('/scripts/linguamark-demo.js')).toBe(true);
     expect((page.match(/class="lm-shot/g) ?? []).length).toBeGreaterThanOrEqual(4);
+  });
+
+  test('miKago and vessel pages are linked from /works/ and ship their recordings', () => {
+    const works = read('works/index.html');
+    for (const id of ['vessel', 'mikago']) {
+      expect(works).toContain(`href="/works/${id}/"`);
+      const page = read(`works/${id}/index.html`);
+      expect(page).toContain('/styles/product.css');
+      expect(page).toContain(`https://github.com/ldehai/${id === 'mikago' ? 'miKago' : 'vessel'}`);
+      // every animation has a still for readers who prefer reduced motion
+      const animated = [...page.matchAll(/<img src="([^"]+\.webp)"/g)].map((m) => m[1]);
+      expect(animated.length).toBeGreaterThanOrEqual(1);
+      expect((page.match(/prefers-reduced-motion: reduce/g) ?? []).length).toBeGreaterThanOrEqual(1);
+    }
   });
 });
 
