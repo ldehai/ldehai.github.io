@@ -12,21 +12,21 @@ tags: pyinstaller
 这里简要说明一下步骤：
 直接下载压缩包，现在的版本是2.1.解压后打开命令行，执行如下命令：
 
-{% highlight python %}
+```python
     c:\python setup.py install
-{% endhighlight %}
+```
 
 可以用如下命令检查是不是已经装好了
 
-{% highlight python %}
+```python
     c:\pyintaller --version
-{% endhighlight %}
+```
 
 ok，pyinstaller 装好了，开始打包
 
-{% highlight python %}
+```python
     c:\c:/python27/python.exe c:/pyinstaller/pyinstaller.py --noconfirm --noconsole --onefile --icon=Icon.ico myapp.py
-{% endhighlight %}
+```
 
 解释一下几个参数：
 
@@ -43,14 +43,14 @@ pyinstaller对第三方库的支持情况见这里：[SupportedPackages](https:/
 
 安装步骤同上，不再赘述。安装完运行打包脚本会发现还有错误
 
-{% highlight python %}
+```python
     ImportError: No module named scipy.sparse.csgraph._validation
-{% endhighlight %}
+```
 
 这是因为pyinstaller没能自动把_validation库加进来，我们就在代码里手动加上吧。
 
-{% highlight python %}
+```python
     from scipy.sparse.csgraph import _validation
-{% endhighlight %}
+```
 
 再次运行，应该没问题了。

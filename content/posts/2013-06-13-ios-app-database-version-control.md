@@ -8,7 +8,7 @@ APP里一直使用SQLite数据库保存数据，不过有个问题觉得挺麻�
 
 在经历过几次折腾后，我发现数据库也需要用版本来控制起来，就像代码有版本一样。这样我只需要判断当前的数据库版本是多少，就知道要不要升级数据库了。假设之前版本是1.0，现在版本是1.1,代码很简单：
 <!--more-->
-{% highlight objectivec %}
+```objectivec
 NSUserDefaults *pref = [NSUserDefaults standardUserDefaults];
 NSString* ver = [pref stringForKey:@"dbver"];
 if ([ver isEqualToString:@"1.0"])
@@ -25,6 +25,6 @@ if ([ver isEqualToString:@"1.0"])
     NSUserDefaults *pref = [NSUserDefaults standardUserDefaults];
     [pref setValue:@"1.1" forKey:@"dbver"];
 }
-{% endhighlight %}
+```
 
 当然自己还是要记录好每次升级的变动情况，备查。

@@ -16,7 +16,7 @@ tags: pyinstaller
 
 请仔细观察myapp.py所在目录，会自动生成myapp.spec文件，注意是每次都会重新生成，内容如下：
 
-{% highlight python %}
+```python
 a = Analysis(['myapp.py'],
          pathex=['c:\\src'],
          hiddenimports=[],
@@ -33,13 +33,13 @@ exe = EXE(pyz,
       strip=None,
       upx=True,
       console=False , icon='Icon.ico')
-{% endhighlight %}
+```
 
 大概解释下文件的内容：
 
 第一行a = Anaylysis(&hellip;)是用来分析程序用到的库，下面就是打包成exe的一些参数。所以我们在第一行代码之后加代码把多余的pyconfig.h去掉，新的spec文件如下：
 
-{% highlight python %}
+```python
 a = Analysis(['myapp.py'],
          pathex=['c:\\src'],
          hiddenimports=[],
@@ -62,7 +62,7 @@ exe = EXE(pyz,
       strip=None,
       upx=True,
       console=False , icon='Icon.ico')
-{% endhighlight %}
+```
 
 为了使用修改后的spec文件来打包，需要使用新的命令：
 

@@ -12,8 +12,8 @@ tags: 杂谈
 
 最新的设计图，还可以吧，比原来的提升不少。
 
-![]({{ site.url }}/assets/tripcost_redesign.png)
+![](/assets/tripcost_redesign.png)
 
 loading page
 
-![]({{ site.url }}/assets/tripcost_loadingpage.png)
+![](/assets/tripcost_loadingpage.png)

@@ -9,7 +9,7 @@ tags: wxPython
 
 在使用wxPython写程序时，如果用到了图标，而打包的时候又想嵌到程序里，就要使用base64对图片进行编码，然后把生成的字符串直接写到程序里就好了,废话不多说，上代码:
 <!--more-->
-{% highlight python %}
+```python
 # -*- coding:utf-8 -*-
 #导入需要的库
 import wx
@@ -24,11 +24,11 @@ self.ESImage = imgBase64.GetImage()#.Scale(22,24)
 #把上一步生成的图片加到控件上去
 self.imageCtrl =    wx.StaticBitmap(self.RightPanel,wx.ID_ANY,wx.BitmapFromImage(self.ESImage))
 </code></pre>
-{% endhighlight %}
+```
 
 那么怎么把一个图片用Base64编码呢，请看:
 
-{% highlight python %}
+```python
 # -*- coding:utf-8 -*-
 import base64
 
@@ -36,12 +36,12 @@ file = open('x1.png', 'rb')
 pic = file.read()
 b64 = base64.b64encode(pic)
 print b64
-{% endhighlight %}
+```
 
 在iOS中，如果我们发Html格式邮件的时候需要带上一个本地图片文件，应该怎么办呢，用附件不合适，这时候也要用Base64处理，注意html代码中base64的标记，
 这样浏览器才能正确的解码。
 
-{% highlight objectivec %}
+```objectivec
 MFMailComposeViewController *mailViewController = [[MFMailComposeViewController alloc] init];
 
 //构造发送的邮件内容，注意base64的标记
@@ -53,4 +53,4 @@ NSData *imageData = UIImagePNGRepresentation(appicon);
 strMessage = [NSString stringWithFormat:strMessage,[imageData base64EncodedString]];
 
 [mailViewController setMessageBody:strMessage isHTML:YES];
-{% endhighlight %}
+```

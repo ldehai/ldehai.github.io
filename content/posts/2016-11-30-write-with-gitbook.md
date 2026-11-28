@@ -7,7 +7,7 @@ tags: gitbook
 ### gitbook简介
 
 Gitbook.com是一个写作和出版的平台，他们使用的系统是开源的。支持Markdown和AsciiDoc格式，最后输出的是静态网页。还可以通过[calibre](https://calibre-ebook.com/download_osx)把书[转成](http://toolchain.gitbook.com/ebook.html)pdf、epub、mobi等常用格式，方便在各种设备上阅读。
-![]({{ site.url }}/assets/gitbooksample.png)
+![](/assets/gitbooksample.png)
 
 ### 要达成的目标
 由于Gitbook和Markdown的开放性，可以在本地搭建写作环境，对我来说很有吸引力。我使用如下的组合来搭建我的写作环境：gitbook+atom+github+calibre
@@ -30,7 +30,7 @@ Gitbook.com是一个写作和出版的平台，他们使用的系统是开源的
 npm是nodejs的包管理器，gitbook使用的nodejs，所以如果你还没有安装npm，请移步到[nodejs安装](https://nodejs.org/en/download/)。这里会安装nodejs，npm是包含在里面一起安装的。
 
 ### 新建一本书
-![]({{ site.url }}/assets/gitbook-cli.png)
+![](/assets/gitbook-cli.png)
 
 新建一本书的目录，在ternimal里面进入这个目录，执行以下命令初始化一本书：
 

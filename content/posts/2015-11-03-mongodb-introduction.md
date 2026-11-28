@@ -41,7 +41,7 @@ mongodb没有新增数据库的命令，可以使用use "数据库名" 新建数
     show dbs
 
 ### 使用help查看当前可用的所有命令
-![]({{ site.url }}/assets/mongodbhelp.png)
+![](/assets/mongodbhelp.png)
 
 
 ### 查看当前数据库中的所有Collection
