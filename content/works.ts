@@ -25,7 +25,7 @@ export const works: Work[] = [
     kind: '浏览器插件',
     specs: [
       ['平台', 'Chrome / Edge'],
-      ['技术', 'TypeScript, Manifest V3, DeepSeek API'],
+      ['技术', 'TypeScript, Manifest V3；可接 DeepSeek / Gemini / OpenAI / Claude'],
     ],
     status: '开发中',
     color: '#a0523c',
