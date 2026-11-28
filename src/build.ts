@@ -9,6 +9,7 @@ import { works } from '../content/works.ts';
 import { loadMarkdownPage, loadPosts } from './lib/content.ts';
 import { linguamarkPage } from './pages/linguamark.ts';
 import { mikagoPage } from './pages/mikago.ts';
+import { vesselPage } from './pages/vessel.ts';
 import { atomFeed, sitemap } from './templates/feeds.ts';
 import { aboutPage, blogPage, homePage, notFoundPage, postPage, worksPage } from './templates/pages.ts';
 
@@ -41,6 +42,7 @@ export async function build(outDir = path.join(ROOT, 'dist')): Promise<BuildResu
   write('/', homePage(works, posts).toString());
   write('/works/', worksPage(works).toString());
   write('/works/linguamark/', linguamarkPage().toString());
+  write('/works/vessel/', vesselPage().toString());
   write('/works/mikago/', mikagoPage().toString());
   write('/blog/', blogPage(posts).toString());
   posts.forEach((post, i) => write(post.url, postPage(post, posts[i - 1], posts[i + 1]).toString()));
