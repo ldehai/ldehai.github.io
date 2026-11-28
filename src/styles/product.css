@@ -1,0 +1,803 @@
+/* Product pages for infrastructure works (miKago, vessel).
+   Shared layout under .page-pp; each page sets its palette from the work's own brand color. */
+
+body.page-mk {
+  --paper: #f6f8f8;
+  --ink: #14232a;
+  --graphite: #52646b;
+  --hairline: #dbe3e5;
+  --surface: #ebf1f1;
+  --link: #0f6e7a;
+  --link-hover: #0a5059;
+  --focus: #0f6e7a;
+  --pp-accent: #0f6e7a;
+  --pp-accent-soft: rgba(15, 110, 122, 0.12);
+  --pp-warm: #c2772b;
+  --pp-node: #ffffff;
+}
+
+body.page-vs {
+  --paper: #f8f7fa;
+  --ink: #1e1a2a;
+  --graphite: #5d5870;
+  --hairline: #e2dfea;
+  --surface: #efedf4;
+  --link: #5f4b8b;
+  --link-hover: #46376a;
+  --focus: #5f4b8b;
+  --pp-accent: #5f4b8b;
+  --pp-accent-soft: rgba(95, 75, 139, 0.12);
+  --pp-warm: #b8742a;
+  --pp-node: #ffffff;
+}
+
+body.page-pp {
+  --wide: 66rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Hero ------------------------------------------------------------------ */
+
+.pp-hero {
+  padding-block: 3rem 2rem;
+}
+
+.pp-crumb {
+  margin: 0 0 1.5rem;
+  font-size: var(--step--1);
+}
+
+.pp-crumb a {
+  color: var(--graphite);
+}
+
+.pp-title {
+  margin: 0;
+  font-size: clamp(2.75rem, 7vw, 4.25rem);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--pp-accent);
+}
+
+.pp-lede {
+  margin: 1rem 0 0;
+  max-width: 36rem;
+  font-size: var(--step-2);
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.pp-sub {
+  margin: 0.75rem 0 0;
+  max-width: 36rem;
+  color: var(--graphite);
+}
+
+.pp-actions {
+  margin: 1.5rem 0 0;
+}
+
+.pp-button {
+  display: inline-block;
+  padding: 0.55rem 1.1rem;
+  border-radius: 6px;
+  background: var(--pp-accent);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: var(--step--1);
+}
+
+.pp-button:hover {
+  background: var(--link-hover);
+  color: #fff;
+}
+
+.pp-showcase {
+  padding-bottom: 1.5rem;
+}
+
+/* Sections: text on the left, the picture on the right -------------------- */
+
+.pp-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem 3rem;
+  padding-block: 3rem;
+  border-top: 1px solid var(--hairline);
+}
+
+@media (min-width: 900px) {
+  .pp-section:not(.is-single) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+  }
+}
+
+.pp-text {
+  max-width: var(--measure);
+}
+
+.pp-text h2 {
+  margin: 0 0 0.75rem;
+  font-size: var(--step-3);
+  letter-spacing: -0.01em;
+}
+
+.pp-text p,
+.pp-text ol {
+  margin: 0 0 1rem;
+}
+
+.pp-text ol {
+  padding-left: 1.4rem;
+}
+
+.pp-text code,
+.pp-facts code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+  overflow-wrap: anywhere;
+}
+
+.pp-section.is-single .pp-text {
+  max-width: none;
+}
+
+.pp-section.is-single .pp-text > p {
+  max-width: var(--measure);
+}
+
+/* Figures ----------------------------------------------------------------- */
+
+.pp-media,
+.pp-diagram,
+.pp-bench {
+  margin: 0;
+}
+
+.pp-media img {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--hairline);
+}
+
+.pp-media.is-dark img {
+  border-color: #233038;
+  background: #11181c;
+  box-shadow: 0 18px 40px -26px rgba(10, 20, 30, 0.55);
+}
+
+.pp-media figcaption,
+.pp-diagram figcaption,
+.pp-bench figcaption {
+  margin-top: 0.6rem;
+  font-size: var(--step--1);
+  color: var(--graphite);
+  line-height: 1.6;
+}
+
+.pp-diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 0.75rem;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  background: var(--pp-node);
+  font-family: var(--font-sans);
+}
+
+/* Code -------------------------------------------------------------------- */
+
+.pp-code pre {
+  margin: 0;
+  overflow-x: auto;
+  padding: 1rem 1.1rem;
+  background: var(--surface);
+  border-radius: 8px;
+  line-height: 1.55;
+  font-size: 0.875rem;
+}
+
+.pp-code code {
+  font-family: var(--font-mono);
+}
+
+/* Facts, bench, roadmap -------------------------------------------------- */
+
+.pp-facts {
+  margin: 0 0 1rem;
+  border-top: 1px solid var(--hairline);
+  font-size: var(--step--1);
+}
+
+.pp-facts > div {
+  display: grid;
+  grid-template-columns: minmax(7rem, 2fr) 5fr;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.pp-facts dt {
+  font-weight: 600;
+}
+
+.pp-facts dd {
+  margin: 0;
+  color: var(--graphite);
+}
+
+.pp-api dt {
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+.pp-bench table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--step--1);
+}
+
+.pp-bench th,
+.pp-bench td {
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--hairline);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.pp-bench thead th {
+  color: var(--graphite);
+  font-weight: 500;
+}
+
+.pp-bench tbody th {
+  width: 38%;
+  padding-right: 1rem;
+  font-weight: 500;
+}
+
+.pp-bench td {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.pp-bar {
+  display: block;
+  flex: 0 0 auto;
+  width: calc(var(--w) * 0.55);
+  height: 0.75rem;
+  border-radius: 2px;
+  background: var(--pp-accent-soft);
+  box-shadow: inset 0 0 0 1px var(--pp-accent);
+}
+
+.pp-bar.is-strong {
+  background: var(--pp-accent);
+}
+
+.pp-bar-value {
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.pp-bar-value small {
+  margin-left: 0.4rem;
+  color: var(--graphite);
+  font-weight: 400;
+  font-size: 0.85em;
+}
+
+.pp-roadmap {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.pp-roadmap li {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(5rem, 9rem) 1fr;
+  gap: 0.5rem 0.75rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.pp-roadmap-mark {
+  color: var(--pp-accent);
+  font-weight: 700;
+}
+
+.pp-roadmap .is-next .pp-roadmap-mark {
+  color: var(--graphite);
+}
+
+.pp-roadmap-title {
+  font-weight: 600;
+}
+
+.pp-roadmap-detail {
+  color: var(--graphite);
+}
+
+@media (max-width: 560px) {
+  .pp-roadmap li {
+    grid-template-columns: 1.5rem 1fr;
+  }
+
+  .pp-roadmap-detail {
+    grid-column: 2;
+  }
+
+  .pp-bench tbody th {
+    width: auto;
+  }
+
+  .pp-bench tr {
+    display: grid;
+  }
+
+  .pp-bench thead {
+    display: none;
+  }
+
+  .pp-bench tbody th {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+}
+
+/* miKago diagrams --------------------------------------------------------- */
+
+.mk-links line {
+  stroke: var(--hairline);
+  stroke-width: 2;
+}
+
+.mk-node rect {
+  fill: var(--pp-node);
+  stroke: #b9c7cb;
+  stroke-width: 1.5;
+}
+
+.mk-node.is-leader > rect {
+  stroke: var(--pp-accent);
+  stroke-width: 2;
+  fill: var(--pp-accent-soft);
+}
+
+.mk-log rect {
+  fill: #dbe5e7;
+  stroke: none;
+}
+
+.mk-raft text,
+.mk-storage text {
+  text-anchor: middle;
+  fill: var(--ink);
+}
+
+.mk-name {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.mk-role {
+  font-size: 12px;
+  fill: var(--graphite) !important;
+}
+
+.mk-ack,
+.mk-commit {
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--pp-warm) !important;
+}
+
+.mk-log rect.mk-new {
+  fill: var(--pp-accent);
+}
+
+.mk-dot {
+  fill: var(--pp-accent);
+  transform-box: fill-box;
+}
+
+.mk-dot.is-ack {
+  fill: var(--pp-warm);
+}
+
+.mk-storage text {
+  text-anchor: start;
+}
+
+.mk-seg,
+.mk-idx {
+  fill: var(--pp-node);
+  stroke: #b9c7cb;
+  stroke-width: 1.5;
+}
+
+.is-active .mk-seg {
+  stroke: var(--pp-accent);
+  stroke-width: 2;
+  fill: var(--pp-accent-soft);
+}
+
+.mk-file {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.mk-hint {
+  font-size: 12px;
+  fill: var(--graphite) !important;
+}
+
+/* vessel diagrams --------------------------------------------------------- */
+
+.vs-race {
+  margin: 0;
+  padding: 1.5rem 1.5rem 1.25rem;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  background: var(--pp-node);
+}
+
+.vs-race-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.1rem;
+}
+
+.vs-race-rows li {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.vs-race-label {
+  font-size: var(--step--1);
+}
+
+.vs-race-track {
+  position: relative;
+  display: block;
+  height: 1.4rem;
+  margin-right: 5rem;
+  border-radius: 3px;
+  background: var(--surface);
+}
+
+.vs-race-bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--w);
+  border-radius: 3px;
+  background: var(--pp-accent);
+  transform-origin: left center;
+}
+
+.is-boot .vs-race-bar {
+  background: #b3abc6;
+}
+
+.vs-race-value {
+  position: absolute;
+  left: calc(var(--w) + 0.6rem);
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: var(--step--1);
+  color: var(--pp-accent);
+}
+
+.is-boot .vs-race-value {
+  color: var(--graphite);
+}
+
+.vs-race figcaption {
+  margin-top: 1rem;
+  font-size: var(--step--1);
+  color: var(--graphite);
+  line-height: 1.6;
+}
+
+.vs-box {
+  fill: var(--pp-node);
+  stroke: #c3bdd2;
+  stroke-width: 1.5;
+}
+
+.vs-box.is-core {
+  fill: var(--pp-accent-soft);
+  stroke: var(--pp-accent);
+  stroke-width: 2;
+}
+
+.vs-guest {
+  fill: var(--surface);
+}
+
+.vs-arch text,
+.vs-snap text,
+.vs-fork text {
+  text-anchor: middle;
+  fill: var(--ink);
+}
+
+.vs-strong {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.vs-soft {
+  font-size: 12px;
+  fill: var(--graphite) !important;
+}
+
+.vs-soft.is-left {
+  text-anchor: start !important;
+}
+
+.vs-tiny {
+  font-size: 10.5px;
+  fill: var(--graphite) !important;
+}
+
+.vs-note {
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--pp-warm) !important;
+  text-anchor: start !important;
+}
+
+.vs-flow {
+  fill: none;
+  stroke: #c3bdd2;
+  stroke-width: 2;
+}
+
+.vs-track {
+  stroke: #c3bdd2;
+  stroke-width: 3;
+}
+
+.vs-step {
+  fill: #c3bdd2;
+}
+
+.vs-fork-point {
+  fill: var(--pp-accent);
+}
+
+.vs-branch {
+  fill: none;
+  stroke: var(--pp-accent);
+  stroke-width: 3;
+  stroke-dasharray: 420;
+  stroke-dashoffset: 0;
+}
+
+.vs-branch-b {
+  stroke: var(--pp-warm);
+}
+
+/* Motion: loops that explain a process. Reduced motion shows the finished state. ------ */
+
+@media (prefers-reduced-motion: no-preference) {
+  .mk-dot {
+    animation: 4.8s linear infinite both;
+  }
+
+  .mk-dot-produce { animation-name: mk-produce; }
+  .mk-dot-rep2 { animation-name: mk-rep2; }
+  .mk-dot-rep3 { animation-name: mk-rep3; }
+  .mk-dot-ack2 { animation-name: mk-ack2; }
+  .mk-dot-ack3 { animation-name: mk-ack3; }
+  .mk-dot-ack { animation-name: mk-ack; }
+
+  .mk-new-leader { animation: mk-show-leader 4.8s step-end infinite; }
+  .mk-new-f2,
+  .mk-new-f3 { animation: mk-show-follower 4.8s step-end infinite; }
+  .mk-commit { animation: mk-show-commit 4.8s step-end infinite; }
+  .mk-ack { animation: mk-show-ack 4.8s step-end infinite; }
+
+  .vs-race-bar,
+  .vs-race-value {
+    animation: 5.5s linear infinite both;
+  }
+
+  .is-boot .vs-race-bar { animation-name: vs-grow-boot; }
+  .is-restore .vs-race-bar { animation-name: vs-grow-restore; }
+  .is-clones .vs-race-bar { animation-name: vs-grow-clones; }
+  .vs-race-value { animation-timing-function: step-end; }
+  .is-boot .vs-race-value { animation-name: vs-val-boot; }
+  .is-restore .vs-race-value { animation-name: vs-val-restore; }
+  .is-clones .vs-race-value { animation-name: vs-val-clones; }
+
+  .vs-session {
+    animation: vs-session 4s ease-out infinite both;
+  }
+
+  .vs-session-1 { animation-delay: 0.25s; }
+  .vs-session-2 { animation-delay: 0.5s; }
+  .vs-session-3 { animation-delay: 0.75s; }
+
+  .vs-branch {
+    animation: vs-branch 4s ease-out infinite both;
+  }
+}
+
+/* Raft round trip: produce 0–15%, replicate 18–34%, ack 38–54%, commit, ack to client 58–74% */
+@keyframes mk-produce {
+  0% { opacity: 1; transform: translate(0, 0); }
+  15% { opacity: 1; transform: translate(130px, 0); }
+  16%, 100% { opacity: 0; transform: translate(130px, 0); }
+}
+
+@keyframes mk-rep2 {
+  0%, 17% { opacity: 0; transform: translate(0, 0); }
+  18% { opacity: 1; transform: translate(0, 0); }
+  34% { opacity: 1; transform: translate(100px, -66px); }
+  35%, 100% { opacity: 0; transform: translate(100px, -66px); }
+}
+
+@keyframes mk-rep3 {
+  0%, 17% { opacity: 0; transform: translate(0, 0); }
+  18% { opacity: 1; transform: translate(0, 0); }
+  34% { opacity: 1; transform: translate(100px, 66px); }
+  35%, 100% { opacity: 0; transform: translate(100px, 66px); }
+}
+
+@keyframes mk-ack2 {
+  0%, 37% { opacity: 0; transform: translate(0, 0); }
+  38% { opacity: 1; transform: translate(0, 0); }
+  54% { opacity: 1; transform: translate(-100px, 66px); }
+  55%, 100% { opacity: 0; transform: translate(-100px, 66px); }
+}
+
+@keyframes mk-ack3 {
+  0%, 37% { opacity: 0; transform: translate(0, 0); }
+  38% { opacity: 1; transform: translate(0, 0); }
+  54% { opacity: 1; transform: translate(-100px, -66px); }
+  55%, 100% { opacity: 0; transform: translate(-100px, -66px); }
+}
+
+@keyframes mk-ack {
+  0%, 57% { opacity: 0; transform: translate(0, 0); }
+  58% { opacity: 1; transform: translate(0, 0); }
+  74% { opacity: 1; transform: translate(-130px, 0); }
+  75%, 100% { opacity: 0; transform: translate(-130px, 0); }
+}
+
+@keyframes mk-show-leader {
+  0% { opacity: 0; }
+  15% { opacity: 1; }
+  94% { opacity: 0; }
+}
+
+@keyframes mk-show-follower {
+  0% { opacity: 0; }
+  34% { opacity: 1; }
+  94% { opacity: 0; }
+}
+
+@keyframes mk-show-commit {
+  0% { opacity: 0; }
+  55% { opacity: 1; }
+  94% { opacity: 0; }
+}
+
+@keyframes mk-show-ack {
+  0% { opacity: 0; }
+  75% { opacity: 1; }
+  94% { opacity: 0; }
+}
+
+/* Race: 1 ms of real time = 6 ms of animation inside a 5.5 s loop */
+@keyframes vs-grow-boot {
+  0% { transform: scaleX(0); }
+  57.2%, 92% { transform: scaleX(1); }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+
+@keyframes vs-grow-restore {
+  0% { transform: scaleX(0); }
+  8.6%, 92% { transform: scaleX(1); }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+
+@keyframes vs-grow-clones {
+  0% { transform: scaleX(0); }
+  18.9%, 92% { transform: scaleX(1); }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+
+@keyframes vs-val-boot {
+  0% { opacity: 0; }
+  57.2% { opacity: 1; }
+  92% { opacity: 0; }
+}
+
+@keyframes vs-val-restore {
+  0% { opacity: 0; }
+  8.6% { opacity: 1; }
+  92% { opacity: 0; }
+}
+
+@keyframes vs-val-clones {
+  0% { opacity: 0; }
+  18.9% { opacity: 1; }
+  92% { opacity: 0; }
+}
+
+@keyframes vs-session {
+  0% { opacity: 0; transform: translateX(-12px); }
+  15%, 85% { opacity: 1; transform: translateX(0); }
+  100% { opacity: 0; }
+}
+
+@keyframes vs-branch {
+  0% { stroke-dashoffset: 420; }
+  45%, 90% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-dot {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .pp-hero {
+    padding-block: 2rem 1.25rem;
+  }
+
+  .pp-section {
+    padding-block: 2.25rem;
+  }
+
+  .pp-text h2 {
+    font-size: var(--step-2);
+  }
+
+  /* Diagrams keep a legible size and scroll sideways inside their frame */
+  .pp-diagram {
+    overflow-x: auto;
+  }
+
+  .pp-diagram svg {
+    min-width: 600px;
+  }
+
+  .vs-race {
+    padding: 1rem;
+  }
+
+  .vs-race-track {
+    margin-right: 4rem;
+  }
+}
+
+.pp-terminal {
+  margin-top: 1.5rem;
+}
