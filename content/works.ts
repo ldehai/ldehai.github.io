@@ -27,7 +27,7 @@ export const works: Work[] = [
       ['平台', 'Chrome / Edge'],
       ['技术', 'TypeScript, Manifest V3；可接 DeepSeek / Gemini / OpenAI / Claude'],
     ],
-    status: '开发中',
+    status: '已发布',
     color: '#a0523c',
     page: true,
   },

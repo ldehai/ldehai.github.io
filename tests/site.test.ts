@@ -117,6 +117,12 @@ describe('build output', () => {
     expect((page.match(/class="lm-shot/g) ?? []).length).toBeGreaterThanOrEqual(4);
   });
 
+  test('LinguaMark page links to its Edge Add-ons listing', () => {
+    const page = read('works/linguamark/index.html');
+    expect(page).toContain('href="https://microsoftedge.microsoft.com/addons/detail/ebeonhklbbkekihklomiapahfehlmdhf"');
+    expect(page).not.toContain('暂未上架');
+  });
+
   test('LinguaMark privacy policy is public and linked from the product page', () => {
     const privacy = read('works/linguamark/privacy/index.html');
     expect(privacy).toContain('Privacy Policy');
