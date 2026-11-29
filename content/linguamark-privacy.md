@@ -1,5 +1,5 @@
 
-**最后更新日期 / Last Updated**: 2026-11-28
+**最后更新日期 / Last Updated**: 2026-11-29
 
 ---
 
@@ -12,9 +12,11 @@
 - 您自行填写的 API Key、所选 AI 服务商（如 DeepSeek、OpenAI、Google Gemini、Anthropic Claude 或自定义兼容接口）及模型名称；
 - 阅读偏好（词汇分级基准、界面主题、站点阅读模式规则、自定义快捷键）；
 - 您收藏或查询过的生词、熟词状态、关联原句及网页来源链接（仅在您主动收藏时记录以便复习回溯）；
-- 本地翻译与释义缓存（用于减少重复 API 调用并加速页面恢复，可随时在设置页一键清空）。
+- 本地翻译与释义缓存（用于减少重复 API 调用并加速页面恢复，可随时在设置页一键清空）；
+- **可选的用户自有网盘同步（BYOC）**：当且仅当您在设置页主动授权绑定自己的 Dropbox 账号时，本扩展才会使用 OAuth 2.0 PKCE 将您的生词本、原句、删除记录与基础阅读偏好同步至您个人 Dropbox 下的隔离应用目录（`/Apps/LinguaMark/sync-v1.json`，无权访问网盘内任何其他文件）。**您的 AI API Key 绝不会写入云端同步文件**。
 
 ### 2. 网页内容如何处理与传输
+- 新安装后，**伴读模式**默认会在英文文章上自动开启（邮箱、在线文档、登录页等除外）。这种自动开启只使用扩展内置的本地词库显示释义，**不会把任何网页内容发送到网络**；只有当您自己切换阅读模式、为网站设定模式，或在设置中选择「自动显示整段译文」后，才会按下面的方式请求翻译。
 - 当且仅当您主动开启网页的**双语模式**、**伴读模式（语境消歧）**或使用**划词/点词查询**功能时，本扩展会将当前待翻译的英文段落或选中的词句，直接从您的浏览器通过 HTTPS 发送至翻译服务接口：若您尚未配置 API Key 或选择了免费基础翻译，将优先使用浏览器本地内置 `Translator API` 或 Google 公共网页翻译接口（`translate.googleapis.com`）；若您已配置 AI API Key，则直接发往您所选的模型接口（DeepSeek、OpenAI、Google Gemini、Anthropic Claude 或自定义兼容接口）。
 - 在**关闭模式**且未触发划词翻译时，本扩展不会向任何外部接口发送网页文本。
 - 发往第三方模型接口的数据受您所选服务提供商自身隐私政策约束。
@@ -38,9 +40,11 @@ LinguaMark operates **no developer backend servers** and requires no user accoun
 - Your user-supplied API key, chosen AI provider (DeepSeek, OpenAI, Google Gemini, Anthropic Claude, or custom OpenAI-compatible endpoint), and model name;
 - Reading preferences (vocabulary level baseline, UI theme, per-site mode rules, keyboard shortcuts);
 - Saved/mastered vocabulary items, queried words, and captured example sentences (with source URL saved locally when you explicitly collect a word);
-- Local translation cache (which you can clear at any time in Options).
+- Local translation cache (which you can clear at any time in Options);
+- **Optional User-Owned Cloud Sync (BYOC)**: Only if you explicitly connect your own Dropbox account in Options does the Extension sync your vocabulary book, example sentences, deletion tombstones, and reading preferences via OAuth 2.0 PKCE into your isolated `/Apps/LinguaMark/sync-v1.json` app folder (with zero access to any other Dropbox files). **Your AI API keys are never uploaded or included in sync snapshots.**
 
 ### 2. Website Content Processing
+- After installation, **Vocab Companion Mode** switches on by itself on English articles (not on mail, online documents or sign-in pages). In that automatic state it only uses the Extension's built-in local dictionary and **sends no page content over the network**. Translation requests as described below start only after you pick a reading mode yourself, set a mode for a site, or choose "show full translations automatically" in the settings.
 - Only when you actively enable **Bilingual Mode**, **Vocab Companion Mode**, or trigger **Selection/Word Lookup** does your browser send the relevant English paragraphs or selected words/sentences over HTTPS to obtain translations: when no AI API key is configured (or Free Built-in Translation is selected), the Extension uses the browser's local `Translator` API or Google Translate (`translate.googleapis.com`); when an AI API key is configured, requests go directly to your chosen LLM provider (DeepSeek, OpenAI, Google Gemini, Anthropic Claude, or your custom endpoint).
 - When reading mode is **Off** and no lookup is triggered, no webpage text leaves your browser.
 

@@ -1,0 +1,196 @@
+/* LinguaMark guide: numbered steps, each with an English practice passage and a screenshot.
+   Palette comes from linguamark.css (body.page-lm). */
+
+body.page-lg {
+  --wide: 64rem;
+}
+
+.lg-hero {
+  padding-block: 3rem 1.5rem;
+}
+
+.lg-title {
+  margin: 0;
+  font-size: clamp(2.25rem, 6vw, 3.25rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.lg-lede {
+  margin: 0.75rem 0 0;
+  max-width: 36rem;
+  font-size: var(--step-1);
+  color: var(--graphite);
+}
+
+/* Live status: is the extension running here, and in which mode */
+.lg-status {
+  margin-top: 1.5rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--graphite);
+  border-radius: 6px;
+  background: var(--lm-card);
+  max-width: 40rem;
+}
+
+.lg-status[data-state="ready"] {
+  border-left-color: #3f7d58;
+}
+
+.lg-status[data-state="missing"] {
+  border-left-color: var(--lm-accent);
+}
+
+.lg-status p {
+  margin: 0;
+}
+
+.lg-status-text {
+  font-weight: 600;
+}
+
+.lg-status[data-state="ready"] .lg-status-text::before {
+  content: "✓ ";
+  color: #3f7d58;
+}
+
+.lg-status-help {
+  margin-top: 0.25rem !important;
+  color: var(--graphite);
+  font-size: var(--step--1);
+}
+
+.lg-status-actions {
+  margin-top: 0.75rem !important;
+}
+
+/* Steps */
+.lg-steps {
+  counter-reset: none;
+}
+
+.lg-step {
+  display: grid;
+  gap: 1.5rem 3rem;
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: 2.75rem;
+  border-top: 1px solid var(--hairline);
+}
+
+@media (min-width: 900px) {
+  .lg-step {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    align-items: start;
+  }
+
+  .lg-figure {
+    position: sticky;
+    top: 1.5rem;
+  }
+}
+
+.lg-num {
+  width: 2rem;
+  height: 2rem;
+  margin: 0 0 0.75rem;
+  border-radius: 50%;
+  background: var(--lm-accent);
+  color: #fff;
+  font-weight: 700;
+  line-height: 2rem;
+  text-align: center;
+}
+
+.lg-text h2 {
+  margin: 0 0 0.6rem;
+  font-size: var(--step-2);
+}
+
+.lg-text > p {
+  margin: 0 0 0.85rem;
+  max-width: var(--measure);
+}
+
+.lg-text code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  padding: 0.05em 0.35em;
+  border-radius: 3px;
+  background: var(--surface);
+}
+
+.lg-text kbd,
+.lg-next kbd {
+  padding: 0.05rem 0.4rem;
+  border: 1px solid var(--hairline);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--lm-card);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+/* The passage the reader practises on: looks like a piece of an English article */
+.lg-practice {
+  margin-top: 1.25rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.lg-practice p {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.125rem;
+  line-height: 1.85;
+  color: #1f1d1b;
+}
+
+.lg-figure {
+  margin: 0;
+}
+
+.lg-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.lg-figure figcaption {
+  margin-top: 0.5rem;
+  font-size: var(--step--1);
+  color: var(--graphite);
+}
+
+.lg-next {
+  padding-block: 2.5rem 4rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.lg-next h2 {
+  margin: 0 0 0.6rem;
+  font-size: var(--step-2);
+}
+
+.lg-next p {
+  max-width: var(--measure);
+}
+
+@media (max-width: 560px) {
+  .lg-hero {
+    padding-block: 2rem 1rem;
+  }
+
+  .lg-step {
+    padding-block: 2rem;
+  }
+
+  .lg-practice {
+    padding: 0.9rem 1rem;
+  }
+}

@@ -57,7 +57,7 @@ describe('build output', () => {
   });
 
   test('has the main pages, 404, CNAME, feed and sitemap', () => {
-    for (const p of ['/', '/works/', '/works/linguamark/', '/works/linguamark/privacy/', '/works/vessel/', '/works/mikago/', '/blog/', '/about/', '/404.html', '/feed.xml', '/sitemap.xml']) {
+    for (const p of ['/', '/works/', '/works/linguamark/', '/works/linguamark/guide/', '/works/linguamark/privacy/', '/works/vessel/', '/works/mikago/', '/blog/', '/about/', '/404.html', '/feed.xml', '/sitemap.xml']) {
       expect(resolves(p)).toBe(true);
     }
     expect(read('CNAME').trim()).toBe('ldehai.com');
@@ -121,6 +121,16 @@ describe('build output', () => {
     const page = read('works/linguamark/index.html');
     expect(page).toContain('href="https://microsoftedge.microsoft.com/addons/detail/ebeonhklbbkekihklomiapahfehlmdhf"');
     expect(page).not.toContain('暂未上架');
+  });
+
+  test('LinguaMark guide asks the extension for companion mode and is linked from the product page', () => {
+    const guide = read('works/linguamark/guide/index.html');
+    expect(guide).toContain('<meta name="linguamark-practice" content="vocab_only">');
+    expect(guide).toContain('src="/scripts/linguamark-guide.js"');
+    expect((guide.match(/class="lg-step"/g) ?? []).length).toBe(7);
+    expect((guide.match(/class="lg-practice" lang="en"/g) ?? []).length).toBe(5);
+    expect(existsSync(path.join(out, 'scripts/linguamark-guide.js'))).toBe(true);
+    expect(read('works/linguamark/index.html')).toContain('href="/works/linguamark/guide/"');
   });
 
   test('LinguaMark privacy policy is public and linked from the product page', () => {
