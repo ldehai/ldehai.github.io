@@ -13,7 +13,9 @@
 - 阅读偏好（词汇分级基准、界面主题、站点阅读模式规则、自定义快捷键）；
 - 您收藏或查询过的生词、熟词状态、关联原句及网页来源链接（仅在您主动收藏时记录以便复习回溯）；
 - 本地翻译与释义缓存（用于减少重复 API 调用并加速页面恢复，可随时在设置页一键清空）；
-- **可选的用户自有网盘同步（BYOC）**：当且仅当您在设置页主动授权绑定自己的 Dropbox 账号时，本扩展才会使用 OAuth 2.0 PKCE 将您的生词本、原句、删除记录与基础阅读偏好同步至您个人 Dropbox 下的隔离应用目录（`/Apps/LinguaMark/sync-v1.json`，无权访问网盘内任何其他文件）。**您的 AI API Key 绝不会写入云端同步文件**。
+- **可选的用户自有网盘同步（BYOC）**：只有当您在设置页主动连接自己的网盘时，本扩展才会把生词本、原句、删除记录与基础阅读偏好同步到该网盘里的一个文件。**您的 AI API Key 绝不会写入云端同步文件**。
+  - **Dropbox**：通过 OAuth 2.0 PKCE 授权，文件位于您 Dropbox 下的隔离应用目录（`/Apps/LinguaMark/sync-v1.json`），无权访问网盘内任何其他文件。
+  - **WebDAV（坚果云、Nextcloud、群晖等 NAS）**：您填写的服务器地址、账号和应用密码只保存在本地浏览器，只发送给您填写的那台服务器，用于读写其中的 `LinguaMark/sync-v1.json`。建议使用网盘提供的「应用密码」而不是登录密码；断开同步时会从本地删除这些信息。
 
 ### 2. 网页内容如何处理与传输
 - 新安装后，**伴读模式**默认会在英文文章上自动开启（邮箱、在线文档、登录页等除外）。这种自动开启只使用扩展内置的本地词库显示释义，**不会把任何网页内容发送到网络**；只有当您自己切换阅读模式、为网站设定模式，或在设置中选择「自动显示整段译文」后，才会按下面的方式请求翻译。
@@ -41,7 +43,9 @@ LinguaMark operates **no developer backend servers** and requires no user accoun
 - Reading preferences (vocabulary level baseline, UI theme, per-site mode rules, keyboard shortcuts);
 - Saved/mastered vocabulary items, queried words, and captured example sentences (with source URL saved locally when you explicitly collect a word);
 - Local translation cache (which you can clear at any time in Options);
-- **Optional User-Owned Cloud Sync (BYOC)**: Only if you explicitly connect your own Dropbox account in Options does the Extension sync your vocabulary book, example sentences, deletion tombstones, and reading preferences via OAuth 2.0 PKCE into your isolated `/Apps/LinguaMark/sync-v1.json` app folder (with zero access to any other Dropbox files). **Your AI API keys are never uploaded or included in sync snapshots.**
+- **Optional User-Owned Cloud Sync (BYOC)**: Only if you explicitly connect your own cloud storage in Options does the Extension sync your vocabulary book, example sentences, deletion tombstones, and reading preferences into a single file there. **Your AI API keys are never uploaded or included in sync snapshots.**
+  - **Dropbox**: authorized via OAuth 2.0 PKCE; the file lives in your isolated `/Apps/LinguaMark/sync-v1.json` app folder, with zero access to any other Dropbox files.
+  - **WebDAV (Nutstore/坚果云, Nextcloud, Synology and other NAS)**: the server address, account name and app password you enter are stored only in your browser and sent only to that server, to read and write `LinguaMark/sync-v1.json`. An app password rather than your login password is recommended; disconnecting removes these details from the browser.
 
 ### 2. Website Content Processing
 - After installation, **Vocab Companion Mode** switches on by itself on English articles (not on mail, online documents or sign-in pages). In that automatic state it only uses the Extension's built-in local dictionary and **sends no page content over the network**. Translation requests as described below start only after you pick a reading mode yourself, set a mode for a site, or choose "show full translations automatically" in the settings.
