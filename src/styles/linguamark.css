@@ -550,3 +550,23 @@ kbd {
     flex: 1;
   }
 }
+
+.lm-actions {
+  margin: 1.25rem 0 0;
+}
+
+.lm-install {
+  display: inline-block;
+  padding: 0.55rem 1.1rem;
+  border-radius: 6px;
+  background: var(--link);
+  color: #fff;
+  font-weight: 600;
+  font-size: var(--step--1);
+  text-decoration: none;
+}
+
+.lm-install:hover {
+  background: var(--link-hover);
+  color: #fff;
+}
