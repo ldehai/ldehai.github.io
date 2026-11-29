@@ -27,7 +27,7 @@ function shot(file: string, alt: string, width: number, height: number, classNam
 
 const SHORTCUTS: Array<[string, string]> = [
   ['Alt + T', '开启或关闭当前页的翻译和标注'],
-  ['Alt + M', '在双语和伴读之间切换'],
+  ['Alt + M', '依次切换标记、伴读、双语'],
   ['Alt + Q', '翻译选中的文字'],
   ['Alt + S', '收藏鼠标指着的词，并记下所在原句'],
   ['Alt + B', '打开生词本'],
@@ -49,7 +49,7 @@ export function linguamarkPage(): SafeHtml {
   <p class="lm-crumb"><a href="/works/">作品</a></p>
   <h1 class="lm-title">LinguaMark</h1>
   <p class="lm-lede">读英文网页时，把译文和生词释义放在原文旁边。</p>
-  <p class="lm-sub">Chrome 和 Edge 浏览器插件。装好就能用免费翻译，也可以接入 DeepSeek、Gemini 等大模型按上下文翻译。</p>
+  <p class="lm-sub">Chrome 和 Edge 浏览器插件。装好后打开英文文章，难词后面会自动出现简短的中文释义；需要时一键显示整段译文。免费可用，也可以接入 DeepSeek、Gemini 等大模型。</p>
   <p class="lm-actions"><a class="lm-install" href="${EDGE_STORE}">从 Edge 加载项商店安装</a> <a class="lm-guide-link" href="/works/linguamark/guide/">已安装？去练习页试试</a></p>
 </section>
 
@@ -94,13 +94,14 @@ export function linguamarkPage(): SafeHtml {
 
 <section class="wrap lm-section">
   <div class="lm-text">
-    <h2>三种读法，按需要选</h2>
+    <h2>四种读法，按需要选</h2>
     <dl class="lm-modes-list">
-      <div><dt>关闭</dt><dd>页面保持原样，只在你选中文字时提供翻译。</dd></div>
-      <div><dt>双语</dt><dd>每段英文下面跟一段译文，生词和固定短语画上下划线。</dd></div>
+      <div><dt>关闭</dt><dd>页面保持原样，只在你选中单词或句子时提供翻译。</dd></div>
+      <div><dt>标记</dt><dd>只给生词和固定短语画下划线，不加释义，想知道意思时再点。</dd></div>
       <div><dt>伴读</dt><dd>不出整段译文，只在生词后面写两三个字的释义。本地词库先给出常用义；接入大模型后，再按上下文修正多义词。</dd></div>
+      <div><dt>双语</dt><dd>每段英文下面跟一段译文，生词和固定短语画上下划线。</dd></div>
     </dl>
-    <p>刷新页面后保持这一页的读法；常看的网站可以设成每次打开都自动开启。</p>
+    <p>装好后打开英文文章会自动用伴读；邮箱、在线文档和登录页不会自动开启。不喜欢可以在新手引导里换成别的读法，也可以对某个网站单独关闭。刷新页面后保持这一页的读法。</p>
   </div>
   <figure class="lm-figure">
     ${shot('bilingual.webp', '双语模式：英文段落下方显示中文译文，生词带下划线', 1440, 940)}
@@ -128,6 +129,7 @@ export function linguamarkPage(): SafeHtml {
     <h2>带原句的生词本</h2>
     <p>收藏的词按“学习中”和“已掌握”整理在浏览器侧边栏里，每个词都留着遇到它时的原句、译文和来源网页。</p>
     <p>复习时先看原句回忆意思，再翻开释义，记住了就移到已掌握。生词本可以导出 CSV 导入 Anki，也可以导出 Markdown 笔记。</p>
+    <p>有几台电脑的话，可以在设置里绑定你自己的 Dropbox，生词本会在它们之间同步，不需要注册 LinguaMark 账号。</p>
   </div>
   <div class="lm-figure lm-pair">
     <figure>
@@ -148,7 +150,7 @@ export function linguamarkPage(): SafeHtml {
     <p>在工具栏弹窗里选好自己的水平，比它简单的词就不再标注。人名、缩写和代码会自动跳过，不会被当成生词。弹窗里还可以换配色，网页上的标注会一起变。</p>
   </div>
   <figure class="lm-figure lm-figure-narrow">
-    ${shot('popup.webp', '工具栏弹窗：阅读模式、生词分级基准、学习统计和界面主题', 688, 912, 'is-tall')}
+    ${shot('popup.webp', '工具栏弹窗：阅读模式依次为关闭、标记、伴读、双语，下面是记住此站点、生词分级基准、学习统计和界面主题', 688, 1026, 'is-tall')}
     <figcaption>工具栏弹窗</figcaption>
   </figure>
 </section>
@@ -171,16 +173,18 @@ export function linguamarkPage(): SafeHtml {
     <p>不需要注册账号，也没有 LinguaMark 自己的服务器。完整说明见<a href="/works/linguamark/privacy/">隐私政策</a>。</p>
   </div>
   <dl class="lm-facts">
-    <div><dt>翻译请求</dt><dd>没填 Key 时用免费翻译；填了 Key，要翻译的文字由浏览器直接发给你选的服务商。Key 只保存在浏览器本地。</dd></div>
+    <div><dt>自动开启</dt><dd>在英文文章上自动开启伴读时，只查插件自带的本地词库，不发送网页内容。</dd></div>
+    <div><dt>翻译请求</dt><dd>没填 Key 时用免费翻译（Google 翻译接口，国内网络可能连不上）；填了 Key，要翻译的文字由浏览器直接发给你选的服务商。Key 只保存在浏览器本地。</dd></div>
     <div><dt>生词本</dt><dd>收藏的词、原句和来源都存在浏览器本地数据库里。</dd></div>
     <div><dt>翻译缓存</dt><dd>翻译过的段落缓存在本地，同一段不会重复请求。</dd></div>
+    <div><dt>云同步</dt><dd>可选。只有你在设置里绑定自己的 Dropbox 后才会同步，数据存在你网盘里 LinguaMark 专用的文件夹中。</dd></div>
   </dl>
 </section>
 
 <section class="wrap lm-section lm-section-plain lm-status">
   <div class="lm-text">
     <h2>目前的进度</h2>
-    <p>已经上架 <a href="${EDGE_STORE}">Edge 加载项商店</a>，免费安装。Chrome 应用商店版正在审核，通过后会在这里补上链接。</p>
+    <p>已经上架 <a href="${EDGE_STORE}">Edge 加载项商店</a>和 Chrome 应用商店，免费安装。</p>
     <p>刚装好不知道从哪开始，可以打开<a href="/works/linguamark/guide/">上手练习页</a>，跟着做一遍。</p>
     <p>还在持续更新。用着有问题或有想法，可以<a href="${site.links.email}">写邮件给我</a>。</p>
   </div>
