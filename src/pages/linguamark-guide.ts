@@ -159,7 +159,7 @@ export function linguamarkGuidePage(): SafeHtml {
   <div class="lg-status" data-state="checking" role="status" aria-live="polite">
     <p class="lg-status-text">正在检测 LinguaMark…</p>
     <p class="lg-status-help" hidden></p>
-    <p class="lg-status-actions" hidden><a class="lm-install" href="${EDGE_STORE}">从 Edge 加载项商店安装</a></p>
+    <p class="lg-status-actions" hidden><a class="lm-install" href="${EDGE_STORE}">从 Edge 扩展商店安装</a></p>
   </div>
 </section>
 
