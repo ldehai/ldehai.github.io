@@ -3,7 +3,7 @@
  * and which reading mode it is in. The extension's content script marks <html> with
  * data-linguamark-state (booting / ready) and, from 1.0.1, data-linguamark-mode.
  */
-const MODE_NAMES: Record<string, string> = { vocab_only: '伴读', bilingual: '双语', off: '关闭' };
+const MODE_NAMES: Record<string, string> = { off: '关闭', underline: '标记', vocab_only: '伴读', bilingual: '双语' };
 const DETECT_TIMEOUT_MS = 3000;
 
 function init(box: HTMLElement): void {

@@ -67,7 +67,7 @@ const STEPS: Step[] = [
   {
     id: 'bilingual',
     title: '显示整段译文',
-    body: html`<p>按 <kbd>Alt</kbd>+<kbd>M</kbd> 在“伴读”和“双语”之间切换。双语模式会在每段英文下面显示中文译文，生词照样标出。</p>
+    body: html`<p>按 <kbd>Alt</kbd>+<kbd>M</kbd> 依次切换三种模式：“标记”只给生词画线，“伴读”在生词后加释义，“双语”在每段英文下面显示中文译文。现在是伴读，按一下就到双语。</p>
       <p>按 <kbd>Alt</kbd>+<kbd>T</kbd> 关闭或重新开启当前页面。Mac 上的 <kbd>Alt</kbd> 就是 <kbd>Option</kbd> 键。</p>`,
     practice:
       'Many cities are experimenting with car-free streets. Proponents say pedestrians spend more in local shops; sceptics worry about deliveries and older residents. The evidence so far is ambiguous, but once a street has been closed to traffic, few people want it back.',
@@ -111,10 +111,10 @@ const STEPS: Step[] = [
     id: 'popup',
     title: '调整水平，或者在某个网站关掉',
     body: html`<p>点浏览器右上角的 LinguaMark 图标。没看到图标的话，先点拼图形状的扩展图标，再点 LinguaMark 旁边的图钉，把它固定到工具栏。</p>
-      <p>在这里可以改英文水平（标得太多就调高，太少就调低），切换阅读模式。不想让它在某个网站自动开启，就选“关闭”，再勾上“记住此站点的模式”。</p>`,
+      <p>在这里可以改英文水平（标得太多就调高，太少就调低），也可以切换阅读模式：觉得释义打扰阅读，就选“标记”，只画线不加释义，想看时再点单词。不想让它在某个网站自动开启，就选“关闭”，再勾上“记住此站点的模式”。</p>`,
     image: {
       src: `${IMG}/popup.webp`,
-      alt: '插件弹窗：阅读模式、记住此站点的模式、生词分级基准、生词本按钮',
+      alt: '插件弹窗：阅读模式依次为关闭、标记、伴读、双语，下面是记住此站点的模式、生词分级基准和生词本按钮',
       width: 688,
       height: 1026,
       caption: '点工具栏上的图标打开。',

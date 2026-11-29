@@ -4,7 +4,7 @@
  */
 import { DEMO_PARAGRAPHS, DEMO_WORDS, demoPlainText } from '../pages/linguamark-data.ts';
 
-type Mode = 'off' | 'bilingual' | 'vocab';
+type Mode = 'off' | 'underline' | 'vocab' | 'bilingual';
 
 function init(root: HTMLElement): void {
   const card = root.querySelector<HTMLElement>('.lm-card')!;

@@ -60,8 +60,9 @@ export function linguamarkPage(): SafeHtml {
       <span class="lm-demo-url">一篇英文时政报道</span>
       <div class="lm-modes" role="radiogroup" aria-label="阅读模式">
         <button type="button" role="radio" aria-checked="false" data-mode="off">关闭</button>
-        <button type="button" role="radio" aria-checked="false" data-mode="bilingual">双语</button>
+        <button type="button" role="radio" aria-checked="false" data-mode="underline">标记</button>
         <button type="button" role="radio" aria-checked="true" data-mode="vocab">伴读</button>
+        <button type="button" role="radio" aria-checked="false" data-mode="bilingual">双语</button>
       </div>
     </div>
     <div class="lm-demo-page">
