@@ -8,6 +8,7 @@ import path from 'node:path';
 import { works } from '../content/works.ts';
 import { loadMarkdownPage, loadPosts } from './lib/content.ts';
 import { linguamarkPage, linguamarkPrivacyPage } from './pages/linguamark.ts';
+import { linguamarkGuidePage } from './pages/linguamark-guide.ts';
 import { mikagoPage } from './pages/mikago.ts';
 import { vesselPage } from './pages/vessel.ts';
 import { atomFeed, sitemap } from './templates/feeds.ts';
@@ -42,6 +43,7 @@ export async function build(outDir = path.join(ROOT, 'dist')): Promise<BuildResu
   write('/', homePage(works, posts).toString());
   write('/works/', worksPage(works).toString());
   write('/works/linguamark/', linguamarkPage().toString());
+  write('/works/linguamark/guide/', linguamarkGuidePage().toString());
   write(
     '/works/linguamark/privacy/',
     linguamarkPrivacyPage(loadMarkdownPage(path.join(ROOT, 'content/linguamark-privacy.md')).html).toString()
@@ -55,7 +57,10 @@ export async function build(outDir = path.join(ROOT, 'dist')): Promise<BuildResu
 
   // Browser scripts are written in TS and bundled per page
   const bundle = await Bun.build({
-    entrypoints: [path.join(ROOT, 'src/client/linguamark-demo.ts')],
+    entrypoints: [
+      path.join(ROOT, 'src/client/linguamark-demo.ts'),
+      path.join(ROOT, 'src/client/linguamark-guide.ts'),
+    ],
     outdir: path.join(outDir, 'scripts'),
     target: 'browser',
     minify: true,

@@ -17,6 +17,8 @@ export interface PageMeta {
   /** Nav item to mark as current */
   section?: string;
   ogType?: 'website' | 'article';
+  /** Extra tags for <head>, e.g. a page-specific <meta> */
+  headExtra?: HtmlValue;
 }
 
 export function layout(meta: PageMeta, content: HtmlValue): SafeHtml {
@@ -40,6 +42,7 @@ export function layout(meta: PageMeta, content: HtmlValue): SafeHtml {
 <link rel="stylesheet" href="/styles/site.css">
 ${(meta.styles ?? []).map((href) => html`<link rel="stylesheet" href="${href}">`)}
 ${(meta.scripts ?? []).map((src) => html`<script type="module" src="${src}"></script>`)}
+${meta.headExtra ?? ''}
 </head>
 <body class="${meta.bodyClass ?? ''}">
 <a class="skip-link" href="#main">跳到正文</a>

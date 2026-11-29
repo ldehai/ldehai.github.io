@@ -4,7 +4,7 @@ import { layout } from '../templates/layout.ts';
 import { DEMO_PARAGRAPHS, DEMO_WORDS, parseDemoParagraph } from './linguamark-data.ts';
 
 /** Listing on Microsoft Edge Add-ons; the Chrome Web Store listing is still in review */
-const EDGE_STORE = 'https://microsoftedge.microsoft.com/addons/detail/ebeonhklbbkekihklomiapahfehlmdhf';
+export const EDGE_STORE = 'https://microsoftedge.microsoft.com/addons/detail/ebeonhklbbkekihklomiapahfehlmdhf';
 const IMG = '/works/linguamark';
 
 function demoParagraph(source: string, zh: string, index: number): SafeHtml {
@@ -50,7 +50,7 @@ export function linguamarkPage(): SafeHtml {
   <h1 class="lm-title">LinguaMark</h1>
   <p class="lm-lede">读英文网页时，把译文和生词释义放在原文旁边。</p>
   <p class="lm-sub">Chrome 和 Edge 浏览器插件。装好就能用免费翻译，也可以接入 DeepSeek、Gemini 等大模型按上下文翻译。</p>
-  <p class="lm-actions"><a class="lm-install" href="${EDGE_STORE}">从 Edge 加载项商店安装</a></p>
+  <p class="lm-actions"><a class="lm-install" href="${EDGE_STORE}">从 Edge 加载项商店安装</a> <a class="lm-guide-link" href="/works/linguamark/guide/">已安装？去练习页试试</a></p>
 </section>
 
 <section class="wrap lm-demo-wrap" aria-label="LinguaMark 演示">
@@ -180,6 +180,7 @@ export function linguamarkPage(): SafeHtml {
   <div class="lm-text">
     <h2>目前的进度</h2>
     <p>已经上架 <a href="${EDGE_STORE}">Edge 加载项商店</a>，免费安装。Chrome 应用商店版正在审核，通过后会在这里补上链接。</p>
+    <p>刚装好不知道从哪开始，可以打开<a href="/works/linguamark/guide/">上手练习页</a>，跟着做一遍。</p>
     <p>还在持续更新。用着有问题或有想法，可以<a href="${site.links.email}">写邮件给我</a>。</p>
   </div>
 </section>
