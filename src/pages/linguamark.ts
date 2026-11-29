@@ -129,7 +129,7 @@ export function linguamarkPage(): SafeHtml {
     <h2>带原句的生词本</h2>
     <p>收藏的词按“学习中”和“已掌握”整理在浏览器侧边栏里，每个词都留着遇到它时的原句、译文和来源网页。</p>
     <p>复习时先看原句回忆意思，再翻开释义，记住了就移到已掌握。生词本可以导出 CSV 导入 Anki，也可以导出 Markdown 笔记。</p>
-    <p>有几台电脑的话，可以在设置里连接你自己的坚果云、Nextcloud、家里的 NAS（WebDAV），或者 Dropbox，生词本会在它们之间同步，不需要注册 LinguaMark 账号。</p>
+    <p>有几台电脑的话，可以在设置里绑定你自己的 Dropbox，生词本会在它们之间同步，不需要注册 LinguaMark 账号。</p>
   </div>
   <div class="lm-figure lm-pair">
     <figure>
@@ -177,7 +177,7 @@ export function linguamarkPage(): SafeHtml {
     <div><dt>翻译请求</dt><dd>没填 Key 时用免费翻译（Google 翻译接口，国内网络可能连不上）；填了 Key，要翻译的文字由浏览器直接发给你选的服务商。Key 只保存在浏览器本地。</dd></div>
     <div><dt>生词本</dt><dd>收藏的词、原句和来源都存在浏览器本地数据库里。</dd></div>
     <div><dt>翻译缓存</dt><dd>翻译过的段落缓存在本地，同一段不会重复请求。</dd></div>
-    <div><dt>云同步</dt><dd>可选。只有你在设置里连接自己的网盘（坚果云等 WebDAV 网盘或 Dropbox）后才会同步，数据存在你网盘里的 LinguaMark 文件夹中。WebDAV 的账号和应用密码只存在你的浏览器里。</dd></div>
+    <div><dt>云同步</dt><dd>可选。只有你在设置里绑定自己的 Dropbox 后才会同步，数据存在你网盘里 LinguaMark 专用的文件夹中。</dd></div>
   </dl>
 </section>
 
