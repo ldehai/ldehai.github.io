@@ -1,6 +1,6 @@
 import { html, type SafeHtml } from '../lib/html.ts';
 import { layout } from '../templates/layout.ts';
-import { EDGE_STORE } from './linguamark.ts';
+import { CHROME_STORE, EDGE_STORE } from './linguamark.ts';
 
 const IMG = '/works/linguamark/guide';
 
@@ -159,7 +159,7 @@ export function linguamarkGuidePage(): SafeHtml {
   <div class="lg-status" data-state="checking" role="status" aria-live="polite">
     <p class="lg-status-text">正在检测 LinguaMark…</p>
     <p class="lg-status-help" hidden></p>
-    <p class="lg-status-actions" hidden><a class="lm-install" href="${EDGE_STORE}">从 Edge 扩展商店安装</a></p>
+    <p class="lg-status-actions" hidden><a class="lm-install" href="${CHROME_STORE}">从 Chrome 应用商店安装</a> <a class="lm-install lm-install-alt" href="${EDGE_STORE}">从 Edge 扩展商店安装</a></p>
   </div>
 </section>
 
