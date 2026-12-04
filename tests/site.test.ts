@@ -57,7 +57,7 @@ describe('build output', () => {
   });
 
   test('has the main pages, 404, CNAME, feed and sitemap', () => {
-    for (const p of ['/', '/works/', '/works/linguamark/', '/works/linguamark/guide/', '/works/linguamark/privacy/', '/works/vessel/', '/works/mikago/', '/blog/', '/about/', '/404.html', '/feed.xml', '/sitemap.xml']) {
+    for (const p of ['/', '/works/', '/works/linguamark/', '/works/linguamark/guide/', '/works/linguamark/privacy/', '/works/capit/', '/works/vessel/', '/works/mikago/', '/blog/', '/about/', '/404.html', '/feed.xml', '/sitemap.xml']) {
       expect(resolves(p)).toBe(true);
     }
     expect(read('CNAME').trim()).toBe('ldehai.com');
@@ -105,7 +105,7 @@ describe('build output', () => {
 
   test('sitemap covers pages but not the 404 page', () => {
     const map = read('sitemap.xml');
-    for (const id of ['linguamark', 'vessel', 'mikago']) expect(map).toContain(`<loc>https://ldehai.com/works/${id}/</loc>`);
+    for (const id of ['linguamark', 'capit', 'vessel', 'mikago']) expect(map).toContain(`<loc>https://ldehai.com/works/${id}/</loc>`);
     expect(map).toContain('<loc>https://ldehai.com/2018/04/15/qiniu-imageinfo-avinfo.html</loc>');
     expect(map).not.toContain('404');
   });
@@ -139,6 +139,20 @@ describe('build output', () => {
     expect(privacy).toContain('chrome.storage.local');
     expect(read('works/linguamark/index.html')).toContain('href="/works/linguamark/privacy/"');
     expect(read('sitemap.xml')).toContain('<loc>https://ldehai.com/works/linguamark/privacy/</loc>');
+  });
+
+  test('Capit page is linked from /works/ and ships its icon and screenshots', () => {
+    const works = read('works/index.html');
+    expect(works).toContain('href="/works/capit/"');
+    const page = read('works/capit/index.html');
+    expect(page).toContain('/styles/capit.css');
+    expect(existsSync(path.join(out, 'styles/capit.css'))).toBe(true);
+    expect(page).toContain('https://github.com/ldehai/Capit');
+    expect(page).toContain('/works/capit/icon.png');
+    expect(page).toContain('/works/capit/main-light.png');
+    expect(page).toContain('/works/capit/main-dark.png');
+    expect(page).toContain('/works/capit/settings.png');
+    expect(page).toContain('/works/capit/countdown-hud.png');
   });
 
   test('miKago and vessel pages are linked from /works/ and ship their recordings', () => {

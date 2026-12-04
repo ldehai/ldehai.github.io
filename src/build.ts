@@ -7,6 +7,7 @@ import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { works } from '../content/works.ts';
 import { loadMarkdownPage, loadPosts } from './lib/content.ts';
+import { capitPage } from './pages/capit.ts';
 import { linguamarkPage, linguamarkPrivacyPage } from './pages/linguamark.ts';
 import { linguamarkGuidePage } from './pages/linguamark-guide.ts';
 import { mikagoPage } from './pages/mikago.ts';
@@ -44,10 +45,8 @@ export async function build(outDir = path.join(ROOT, 'dist')): Promise<BuildResu
   write('/works/', worksPage(works).toString());
   write('/works/linguamark/', linguamarkPage().toString());
   write('/works/linguamark/guide/', linguamarkGuidePage().toString());
-  write(
-    '/works/linguamark/privacy/',
-    linguamarkPrivacyPage(loadMarkdownPage(path.join(ROOT, 'content/linguamark-privacy.md')).html).toString()
-  );
+  write('/works/linguamark/privacy/', linguamarkPrivacyPage(loadMarkdownPage(path.join(ROOT, 'content/linguamark-privacy.md')).html).toString());
+  write('/works/capit/', capitPage().toString());
   write('/works/vessel/', vesselPage().toString());
   write('/works/mikago/', mikagoPage().toString());
   write('/blog/', blogPage(posts).toString());

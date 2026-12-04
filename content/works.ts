@@ -32,6 +32,20 @@ export const works: Work[] = [
     page: true,
   },
   {
+    id: 'capit',
+    name: 'Capit',
+    summary: 'macOS 截图小工具：一次截图，同时写入剪贴板并保存到指定目录，不用每次重新选择保存方式。',
+    kind: 'macOS App',
+    specs: [
+      ['平台', 'macOS 14+（Apple Silicon / Intel）'],
+      ['技术', 'TypeScript (nsh Native Shell), AppKit, screencapture'],
+    ],
+    status: '已发布',
+    color: '#007aff',
+    page: true,
+    link: { href: 'https://github.com/ldehai/Capit', label: '在 GitHub 查看源码' },
+  },
+  {
     id: 'vessel',
     name: 'vessel',
     summary: '给 AI Agent 用的沙箱运行时：每个沙箱是一台 microVM，从预热好的快照恢复会话只要几十毫秒，还能把正在运行的沙箱 fork 成多个分支。',
