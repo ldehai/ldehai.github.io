@@ -4,7 +4,6 @@
   "type": "module",
   "scripts": {
     "build": "bun src/build.ts",
-    "build:lm": "bun src/build-linguamark.ts",
     "dev": "bun src/dev.ts",
     "typecheck": "tsc --noEmit",
     "test": "bun test",
