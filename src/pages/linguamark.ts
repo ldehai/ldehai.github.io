@@ -1,12 +1,10 @@
 import { html, raw, type SafeHtml } from '../lib/html.ts';
 import { site } from '../site.ts';
-import { layout } from '../templates/layout.ts';
+import { CHROME_STORE, EDGE_STORE } from '../linguamark/stores.ts';
+import { LDEHAI_COM, type LmTarget } from '../linguamark/target.ts';
 import { DEMO_PARAGRAPHS, DEMO_WORDS, parseDemoParagraph } from './linguamark-data.ts';
 
-/** Listing on Microsoft Edge Add-ons; the Chrome Web Store listing is still in review */
-export const EDGE_STORE = 'https://microsoftedge.microsoft.com/addons/detail/ebeonhklbbkekihklomiapahfehlmdhf';
-export const CHROME_STORE = 'https://chromewebstore.google.com/detail/cgkmafcbaakmlbopknlcaoablkmfjhkh';
-const IMG = '/works/linguamark';
+export { CHROME_STORE, EDGE_STORE };
 
 function demoParagraph(source: string, zh: string, index: number): SafeHtml {
   const glossed = new Set<string>();
@@ -22,8 +20,8 @@ function demoParagraph(source: string, zh: string, index: number): SafeHtml {
   return html`<p class="lm-p">${parts}</p><p class="lm-zh" lang="zh-CN">${zh}</p>`;
 }
 
-function shot(file: string, alt: string, width: number, height: number, className = ''): SafeHtml {
-  return html`<img class="lm-shot ${className}" src="${IMG}/${file}" alt="${alt}" width="${width}" height="${height}" loading="lazy" decoding="async">`;
+function shot(t: LmTarget, file: string, alt: string, width: number, height: number, className = ''): SafeHtml {
+  return html`<img class="lm-shot ${className}" src="${t.img}/${file}" alt="${alt}" width="${width}" height="${height}" loading="lazy" decoding="async">`;
 }
 
 const SHORTCUTS: Array<[string, string]> = [
@@ -34,24 +32,24 @@ const SHORTCUTS: Array<[string, string]> = [
   ['Alt + B', '打开生词本'],
 ];
 
-export function linguamarkPage(): SafeHtml {
-  return layout(
+export function linguamarkPage(t: LmTarget = LDEHAI_COM): SafeHtml {
+  return t.layout(
     {
-      path: '/works/linguamark/',
+      path: t.home,
       title: 'LinguaMark：读英文网页的双语与生词插件',
       description: 'LinguaMark 是一个 Chrome / Edge 浏览器插件：把译文和生词释义放在英文原文旁边，并把生词连同原句存进生词本。',
-      section: '/works/',
+      section: t.section ?? t.home,
       bodyClass: 'page-lm',
       styles: ['/styles/linguamark.css'],
       scripts: ['/scripts/linguamark-demo.js'],
     },
     html`
 <section class="lm-hero wrap">
-  <p class="lm-crumb"><a href="/works/">作品</a></p>
+  ${t.homeCrumb ? html`<p class="lm-crumb"><a href="${t.homeCrumb.href}">${t.homeCrumb.label}</a></p>` : ''}
   <h1 class="lm-title">LinguaMark</h1>
   <p class="lm-lede">读英文网页时，把译文和生词释义放在原文旁边。</p>
   <p class="lm-sub">Chrome 和 Edge 浏览器插件。装好后打开英文文章，难词后面会自动出现简短的中文释义；需要时一键显示整段译文。免费可用，也可以接入 DeepSeek、Gemini 等大模型。</p>
-  <p class="lm-actions"><a class="lm-install" href="${CHROME_STORE}">从 Chrome 应用商店安装</a> <a class="lm-install lm-install-alt" href="${EDGE_STORE}">从 Edge 扩展商店安装</a> <a class="lm-guide-link" href="/works/linguamark/guide/">已安装？去练习页试试</a></p>
+  <p class="lm-actions"><a class="lm-install" href="${CHROME_STORE}">从 Chrome 应用商店安装</a> <a class="lm-install lm-install-alt" href="${EDGE_STORE}">从 Edge 扩展商店安装</a> <a class="lm-guide-link" href="${t.guide}">已安装？去练习页试试</a></p>
 </section>
 
 <section class="wrap lm-demo-wrap" aria-label="LinguaMark 演示">
@@ -105,7 +103,7 @@ export function linguamarkPage(): SafeHtml {
     <p>装好后打开英文文章会自动用伴读；邮箱、在线文档和登录页不会自动开启。不喜欢可以在新手引导里换成别的读法，也可以对某个网站单独关闭。刷新页面后保持这一页的读法。</p>
   </div>
   <figure class="lm-figure">
-    ${shot('bilingual.webp', '双语模式：英文段落下方显示中文译文，生词带下划线', 1440, 940)}
+    ${shot(t, 'bilingual.webp', '双语模式：英文段落下方显示中文译文，生词带下划线', 1440, 940)}
     <figcaption>双语模式</figcaption>
   </figure>
 </section>
@@ -120,7 +118,7 @@ export function linguamarkPage(): SafeHtml {
     </ul>
   </div>
   <figure class="lm-figure lm-figure-card">
-    ${shot('card.webp', '查词卡片：显示 speculation 的音标、语境释义、原句和整句译文', 820, 820)}
+    ${shot(t, 'card.webp', '查词卡片：显示 speculation 的音标、语境释义、原句和整句译文', 820, 820)}
     <figcaption>查词卡片</figcaption>
   </figure>
 </section>
@@ -134,11 +132,11 @@ export function linguamarkPage(): SafeHtml {
   </div>
   <div class="lm-figure lm-pair">
     <figure>
-      ${shot('sidepanel.webp', '生词本侧边栏：每个词显示释义、原句、译文和来源', 760, 1520, 'is-tall')}
+      ${shot(t, 'sidepanel.webp', '生词本侧边栏：每个词显示释义、原句、译文和来源', 760, 1520, 'is-tall')}
       <figcaption>生词本</figcaption>
     </figure>
     <figure>
-      ${shot('review.webp', '复习模式：在原句中回忆 take for granted 的意思', 760, 880)}
+      ${shot(t, 'review.webp', '复习模式：在原句中回忆 take for granted 的意思', 760, 880)}
       <figcaption>按原句复习</figcaption>
     </figure>
   </div>
@@ -151,7 +149,7 @@ export function linguamarkPage(): SafeHtml {
     <p>在工具栏弹窗里选好自己的水平，比它简单的词就不再标注。人名、缩写和代码会自动跳过，不会被当成生词。弹窗里还可以换配色，网页上的标注会一起变。</p>
   </div>
   <figure class="lm-figure lm-figure-narrow">
-    ${shot('popup.webp', '工具栏弹窗：阅读模式依次为关闭、标记、伴读、双语，下面是记住此站点、生词分级基准、学习统计和界面主题', 688, 1026, 'is-tall')}
+    ${shot(t, 'popup.webp', '工具栏弹窗：阅读模式依次为关闭、标记、伴读、双语，下面是记住此站点、生词分级基准、学习统计和界面主题', 688, 1026, 'is-tall')}
     <figcaption>工具栏弹窗</figcaption>
   </figure>
 </section>
@@ -171,7 +169,7 @@ export function linguamarkPage(): SafeHtml {
 <section class="wrap lm-section lm-section-plain">
   <div class="lm-text">
     <h2>数据留在你的浏览器里</h2>
-    <p>不需要注册账号，也没有 LinguaMark 自己的服务器。完整说明见<a href="/works/linguamark/privacy/">隐私政策</a>。</p>
+    <p>不需要注册账号，也没有 LinguaMark 自己的服务器。完整说明见<a href="${t.privacy}">隐私政策</a>。</p>
   </div>
   <dl class="lm-facts">
     <div><dt>自动开启</dt><dd>在英文文章上自动开启伴读时，只查插件自带的本地词库，不发送网页内容。</dd></div>
@@ -186,7 +184,7 @@ export function linguamarkPage(): SafeHtml {
   <div class="lm-text">
     <h2>目前的进度</h2>
     <p>已经上架 <a href="${CHROME_STORE}">Chrome 应用商店</a>和 <a href="${EDGE_STORE}">Edge 扩展商店（Microsoft Edge 加载项）</a>，免费安装。</p>
-    <p>刚装好不知道从哪开始，可以打开<a href="/works/linguamark/guide/">上手练习页</a>，跟着做一遍。</p>
+    <p>刚装好不知道从哪开始，可以打开<a href="${t.guide}">上手练习页</a>，跟着做一遍。</p>
     <p>还在持续更新。用着有问题或有想法，可以<a href="${site.links.email}">写邮件给我</a>。</p>
   </div>
 </section>
@@ -195,17 +193,17 @@ export function linguamarkPage(): SafeHtml {
 }
 
 /** Privacy policy, linked from the store listings. Source text: PRIVACY.md in the extension repo. */
-export function linguamarkPrivacyPage(bodyHtml: string): SafeHtml {
-  return layout(
+export function linguamarkPrivacyPage(bodyHtml: string, t: LmTarget = LDEHAI_COM): SafeHtml {
+  return t.layout(
     {
-      path: '/works/linguamark/privacy/',
+      path: t.privacy,
       title: 'LinguaMark 隐私政策',
       description: 'LinguaMark 浏览器插件的隐私政策：数据只存在浏览器本地，没有开发者服务器，不收集统计数据。',
-      section: '/works/',
+      section: t.section ?? t.privacy,
     },
     html`
 <article class="wrap post">
-  <p class="lm-privacy-crumb"><a href="/works/linguamark/">LinguaMark</a></p>
+  ${t.backCrumbs ? html`<p class="lm-privacy-crumb"><a href="${t.home}">LinguaMark</a></p>` : ''}
   <header class="post-header"><h1>LinguaMark 隐私政策 / Privacy Policy</h1></header>
   <div class="prose">${raw(bodyHtml)}</div>
 </article>`
