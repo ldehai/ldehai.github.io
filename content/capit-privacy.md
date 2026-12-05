@@ -1,4 +1,4 @@
-**最后更新 / Last updated**: 2026-12-04
+**最后更新 / Last updated / Dernière mise à jour / 最終更新**: 2026-12-04
 
 ---
 
@@ -25,3 +25,29 @@ Capit is a screenshot utility that runs entirely on your Mac.
 - **Deleting your data.** Delete the files in your save folder, or uninstall Capit, to remove everything it created.
 
 Questions: [GitHub Issues](https://github.com/ldehai/Capit/issues).
+
+---
+
+## Français
+
+Capit est un utilitaire de capture d’écran qui fonctionne entièrement localement sur votre Mac.
+
+- **Aucune donnée collectée.** Capit n’effectue aucune connexion réseau et n’intègre ni outil d’analyse, ni publicité, ni rapport de plantage. Rien n’est transmis au développeur ni à des tiers.
+- **Vos captures restent sur votre Mac.** Les captures sont copiées dans le presse-papiers et enregistrées dans `Images/Capit` (ou le dossier choisi). L’historique et les réglages restent uniquement sur votre ordinateur.
+- **Autorisation d’enregistrement de l’écran.** macOS exige cette autorisation pour les applications de capture. Capit ne l’utilise que lorsque vous lancez une capture et n’enregistre jamais l’écran en arrière-plan.
+- **Suppression des données.** Supprimez les fichiers de votre dossier d’enregistrement ou désinstallez Capit pour effacer toutes les données locales.
+
+Questions : [GitHub Issues](https://github.com/ldehai/Capit/issues).
+
+---
+
+## 日本語
+
+Capit はお使いの Mac 上で完全にローカル動作するスクリーンショットユーティリティです。
+
+- **データを一切収集しません。** Capit はネットワーク通信を行わず、解析ツール・広告・クラッシュレポート機能を含みません。開発者や第三者に情報が送信されることはありません。
+- **スクリーンショットは Mac 内のみに保存されます。** 画像はクリップボードにコピーされ、`ピクチャ/Capit`（または指定フォルダ）に保存されます。履歴と設定もローカルのみに保管されます。
+- **画面収録の権限。** macOS ではスクリーンショットアプリに「画面収録」の許可が必要です。Capit はユーザーが撮影を実行したときのみ使用し、バックグラウンドで画面を記録することはありません。
+- **データの削除。** 保存フォルダ内のファイルを削除するか、Capit をアンインストールすることで全データを削除できます。
+
+お問い合わせ：[GitHub Issues](https://github.com/ldehai/Capit/issues)。
