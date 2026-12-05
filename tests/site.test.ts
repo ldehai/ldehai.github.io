@@ -186,6 +186,32 @@ describe('build output', () => {
       expect(page, rel).not.toContain('&lt;blockquote');
     }
   });
+
+  test('home features published works while /works/ renders the full visual showcase', () => {
+    const home = read('index.html');
+    expect((home.match(/class="home-work-card"/g) ?? []).length).toBe(2);
+    expect(home).toContain('class="home-works-more"');
+    expect(home).toContain('/works/linguamark/bilingual.webp');
+    expect(home).toContain('/works/capit/main-light.png');
+
+    const works = read('works/index.html');
+    expect((works.match(/class="work-showcase"/g) ?? []).length).toBe(4);
+    expect((works.match(/class="work-compact"/g) ?? []).length).toBe(1);
+    for (const img of [
+      '/works/linguamark/bilingual.webp',
+      '/works/capit/main-light.png',
+      '/works/capit/icon.png',
+      '/works/vessel/terminal-still.webp',
+      '/works/mikago/dashboard.webp',
+    ]) {
+      expect(works).toContain(img);
+      expect(resolves(img)).toBe(true);
+    }
+    expect(works).toContain('/2026/12/05/linguamark-local-dictionary-optimization.html');
+    expect(works).toContain('https://github.com/ldehai/Capit/releases/latest');
+    expect(works).toContain('https://github.com/ldehai/vessel');
+    expect(works).toContain('https://github.com/ldehai/miKago');
+  });
 });
 
 describe('LinguaMark demo data', () => {
