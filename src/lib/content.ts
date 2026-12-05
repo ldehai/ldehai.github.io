@@ -12,8 +12,11 @@ export interface Post {
   /** Root-relative URL, identical to the old Jekyll permalink: /YYYY/MM/DD/slug.html */
   url: string;
   tags: string[];
+  /** Concise summary for meta description and Atom feed */
   summary: string;
-  /** True when the full post contains more text/media than `summary` */
+  /** Longer preview (~300 chars) shown in blog lists before inline expansion */
+  preview: string;
+  /** True when the full post contains more text/media than `preview` */
   hasMore: boolean;
   html: string;
 }
@@ -32,7 +35,8 @@ export function loadPosts(dir: string): Post[] {
       const date = dateTime.slice(0, 10);
       const time = /\d{2}:\d{2}(:\d{2})?/.exec(dateTime)?.[0] ?? '00:00:00';
       const [y, m, d] = date.split('-');
-      const summary = excerpt(body);
+      const summary = excerpt(body, 150);
+      const preview = excerpt(body, 300);
       const html = renderMarkdown(body);
       const plainLen = plainTextFromMarkdown(body).length;
       const hasRichBlock = /<(?:h[2-6]|pre|img|table|blockquote|ul|ol)\b/i.test(html);
@@ -44,7 +48,8 @@ export function loadPosts(dir: string): Post[] {
         url: `/${y}/${m}/${d}/${slug}.html`,
         tags: (data.tags || '').split(/\s+/).filter(Boolean),
         summary,
-        hasMore: plainLen > summary.length || hasRichBlock,
+        preview,
+        hasMore: plainLen > preview.length || hasRichBlock,
         html,
       } satisfies Post;
     });

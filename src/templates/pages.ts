@@ -49,10 +49,10 @@ function postList(posts: Post[], groupByYear: boolean): SafeHtml {
 
 function postItem(post: Post): SafeHtml {
   return html`<li class="post-item">
-    <time datetime="${post.date}">${post.date}</time>
     <div class="post-item-body">
+      <time datetime="${post.date}">${post.date}</time>
       <h3 class="post-item-title"><a href="${post.url}">${post.title}</a></h3>
-      ${post.summary ? html`<p class="post-excerpt">${post.summary}</p>` : ''}
+      ${post.preview ? html`<p class="post-excerpt">${post.preview}</p>` : ''}
       ${
         post.hasMore
           ? html`<div class="post-actions">

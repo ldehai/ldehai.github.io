@@ -319,29 +319,29 @@ h3 {
 }
 
 .post-list li {
-  display: grid;
-  grid-template-columns: 7rem minmax(0, 1fr);
-  gap: 1rem;
-  padding: 1.15rem 0;
+  display: block;
+  padding: 1.35rem 0;
   border-bottom: 1px solid var(--hairline);
 }
 
 .post-list time {
+  display: block;
+  margin-bottom: 0.25rem;
   color: var(--graphite);
   font-size: var(--step--1);
-  padding-top: 0.2em;
-  white-space: nowrap;
+  line-height: 1.4;
 }
 
 .post-item-body {
+  max-width: var(--measure);
   min-width: 0;
 }
 
 .post-item-title {
   margin: 0;
-  font-size: var(--step-0);
-  font-weight: 600;
-  line-height: 1.45;
+  font-size: var(--step-1);
+  font-weight: 700;
+  line-height: 1.38;
 }
 
 .post-item-title a {
@@ -355,11 +355,10 @@ h3 {
 }
 
 .post-excerpt {
-  margin: 0.45rem 0 0;
-  max-width: var(--measure);
+  margin: 0.55rem 0 0;
   color: var(--graphite);
-  font-size: 0.94rem;
-  line-height: 1.65;
+  font-size: 0.96rem;
+  line-height: 1.72;
   text-wrap: pretty;
 }
 
@@ -368,7 +367,7 @@ h3 {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 1rem;
-  margin-top: 0.6rem;
+  margin-top: 0.7rem;
   font-size: var(--step--1);
 }
 
@@ -405,9 +404,8 @@ h3 {
 }
 
 .post-full {
-  margin-top: 1.1rem;
-  padding-top: 1.1rem;
-  max-width: var(--measure);
+  margin-top: 1.15rem;
+  padding-top: 1.15rem;
   border-top: 1px dashed var(--hairline);
 }
 
@@ -423,24 +421,20 @@ h3 {
 }
 
 .year-group {
-  display: grid;
-  grid-template-columns: 7rem minmax(0, 1fr);
-  gap: 1rem;
+  display: block;
   border-top: 1px solid var(--ink);
 }
 
 .year-group + .year-group {
-  margin-top: 2rem;
+  margin-top: 2.25rem;
 }
 
 .year {
   margin: 0;
-  padding-top: 1rem;
-  font-size: var(--step-1);
-}
-
-.year-group .post-list li {
-  grid-template-columns: 6rem minmax(0, 1fr);
+  padding: 0.9rem 0 0.2rem;
+  font-size: var(--step-0);
+  color: var(--graphite);
+  letter-spacing: 0.02em;
 }
 
 .year-group .post-list li:last-child {
@@ -675,17 +669,6 @@ h3 {
   .work-head {
     flex-direction: column;
     gap: 0.1rem;
-  }
-
-  .post-list li,
-  .year-group,
-  .year-group .post-list li {
-    grid-template-columns: 1fr;
-    gap: 0.1rem;
-  }
-
-  .year {
-    padding-top: 0.75rem;
   }
 
   .prose .fig-pair {
