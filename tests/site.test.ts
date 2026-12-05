@@ -98,7 +98,10 @@ describe('build output', () => {
 
   test('Atom feed lists every post with absolute https URLs', () => {
     const feed = read('feed.xml');
-    expect((feed.match(/<entry>/g) ?? []).length).toBe(LEGACY_POST_URLS.length);
+    const postCount = readdirSync(path.resolve('content/posts')).filter((f) => f.endsWith('.md')).length;
+    expect((feed.match(/<entry>/g) ?? []).length).toBe(postCount);
+    expect(postCount).toBeGreaterThanOrEqual(LEGACY_POST_URLS.length);
+    expect(feed).toContain('https://ldehai.com/2026/12/05/linguamark-local-dictionary-optimization.html');
     for (const m of feed.matchAll(/<link href="([^"]+)"/g)) expect(m[1].startsWith('https://ldehai.com/')).toBe(true);
     expect(feed).not.toMatch(/src=&quot;\/(?!\/)/);
   });
@@ -107,6 +110,7 @@ describe('build output', () => {
     const map = read('sitemap.xml');
     for (const id of ['linguamark', 'capit', 'vessel', 'mikago']) expect(map).toContain(`<loc>https://ldehai.com/works/${id}/</loc>`);
     expect(map).toContain('<loc>https://ldehai.com/2018/04/15/qiniu-imageinfo-avinfo.html</loc>');
+    expect(map).toContain('<loc>https://ldehai.com/2026/12/05/linguamark-local-dictionary-optimization.html</loc>');
     expect(map).not.toContain('404');
   });
 

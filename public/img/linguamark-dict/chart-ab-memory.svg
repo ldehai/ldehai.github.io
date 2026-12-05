@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 336" width="820" height="336" role="img" aria-label="优化前后多标签页 JS 堆内存占用实测对比">
+  <defs>
+    <style>
+      .bg { fill: #fafaf8; }
+      .title { font: 700 16px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1a1f26; }
+      .sub { font: 400 12px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5b6470; }
+      .axis { stroke: #d2d6dc; stroke-width: 1; }
+      .grid { stroke: #eceee9; stroke-width: 1; stroke-dasharray: 3 3; }
+      .lbl { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1a1f26; }
+      .lbl-sub { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5b6470; }
+      .val-old { font: 700 12px ui-monospace, "SF Mono", Menlo, monospace; fill: #6b7280; }
+      .val-new { font: 700 12.5px ui-monospace, "SF Mono", Menlo, monospace; fill: #2f6b4f; }
+      .tick { font: 400 11px ui-monospace, "SF Mono", Menlo, monospace; fill: #6b7280; }
+      .legend { font: 500 12px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #374151; }
+    </style>
+  </defs>
+
+  <rect width="820" height="336" rx="8" class="bg"/>
+  <text x="24" y="32" class="title">多标签页内存实测：懒加载 + 热冷词库拆分前后对比（CDP JSHeapUsedSize）</text>
+  <text x="24" y="52" class="sub">优化前每个标签页启动即全量加载 4.02MB 词库；优化后非英文页零加载，英文页仅加载 2.85MB Hot 词库</text>
+
+  <!-- Legend -->
+  <rect x="24" y="68" width="12" height="12" rx="2" fill="#cbd0d6"/>
+  <text x="42" y="78" class="legend">优化前（全量预加载）</text>
+  <rect x="200" y="68" width="12" height="12" rx="2" fill="#3b6e57"/>
+  <text x="218" y="78" class="legend">优化后（懒加载 + Hot 词库）</text>
+
+  <!-- Scale: x from 230 to 710 (width 480 = 12 MB -> 40px per MB) -->
+  <g class="grid">
+    <line x1="230" y1="98" x2="230" y2="274"/>
+    <line x1="350" y1="98" x2="350" y2="274"/>
+    <line x1="470" y1="98" x2="470" y2="274"/>
+    <line x1="590" y1="98" x2="590" y2="274"/>
+    <line x1="710" y1="98" x2="710" y2="274"/>
+  </g>
+  <line x1="230" y1="274" x2="710" y2="274" class="axis"/>
+  <text x="230" y="292" text-anchor="middle" class="tick">0 MB</text>
+  <text x="350" y="292" text-anchor="middle" class="tick">3 MB</text>
+  <text x="470" y="292" text-anchor="middle" class="tick">6 MB</text>
+  <text x="590" y="292" text-anchor="middle" class="tick">9 MB</text>
+  <text x="710" y="292" text-anchor="middle" class="tick">12 MB</text>
+
+  <!-- Row 1: Chinese Page (9.95 MB -> 1.07 MB) -->
+  <text x="216" y="126" text-anchor="end" class="lbl">中文内容页</text>
+  <text x="216" y="143" text-anchor="end" class="lbl-sub">知乎 / 文档 / 博客</text>
+  <rect x="230" y="110" width="398" height="17" rx="3" fill="#cbd0d6"/>
+  <text x="636" y="123" class="val-old">9.95 MB（加载全量）</text>
+  <rect x="230" y="132" width="42.8" height="19" rx="3" fill="#3b6e57"/>
+  <text x="281" y="146" class="val-new">1.07 MB  （-89.2% · 0 词典请求）</text>
+
+  <!-- Row 2: Login Page (10.10 MB -> 1.23 MB) -->
+  <text x="216" y="186" text-anchor="end" class="lbl">登录 / 后台页</text>
+  <text x="216" y="203" text-anchor="end" class="lbl-sub">含 password 输入框</text>
+  <rect x="230" y="170" width="404" height="17" rx="3" fill="#cbd0d6"/>
+  <text x="642" y="183" class="val-old">10.10 MB（加载全量）</text>
+  <rect x="230" y="192" width="49.2" height="19" rx="3" fill="#3b6e57"/>
+  <text x="287" y="206" class="val-new">1.23 MB  （-87.8% · 0 词典请求）</text>
+
+  <!-- Row 3: English Article Page (10.83 MB -> 8.45 MB) -->
+  <text x="216" y="246" text-anchor="end" class="lbl">英文文章页</text>
+  <text x="216" y="263" text-anchor="end" class="lbl-sub">开启伴读自动标注</text>
+  <rect x="230" y="230" width="433.2" height="17" rx="3" fill="#cbd0d6"/>
+  <text x="671" y="243" class="val-old">10.83 MB（Full）</text>
+  <rect x="230" y="252" width="338" height="19" rx="3" fill="#3b6e57"/>
+  <text x="576" y="266" class="val-new">8.45 MB（-22.0% · Hot）</text>
+
+  <text x="24" y="318" class="sub">说明：Background Service Worker 仍单份共享完整 79,545 词条，保证划词查生僻词覆盖率不降。</text>
+</svg>

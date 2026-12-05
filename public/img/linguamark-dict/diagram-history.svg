@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" width="820" height="340" role="img" aria-label="英汉数字词典与词义消歧的五个演进阶段">
+  <defs>
+    <style>
+      .bg { fill: #fafaf8; }
+      .grid { stroke: #eceee9; stroke-width: 1; }
+      .title { font: 700 16px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1a1f26; }
+      .sub { font: 400 12px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5b6470; }
+      .era { font: 700 12px ui-monospace, "SF Mono", Menlo, monospace; fill: #a0523c; }
+      .era-now { font: 700 12px ui-monospace, "SF Mono", Menlo, monospace; fill: #fafaf8; }
+      .card { fill: #ffffff; stroke: #dcded9; stroke-width: 1.2; }
+      .card-now { fill: #fdf6f3; stroke: #a0523c; stroke-width: 1.8; }
+      .card-future { fill: #f5f7fb; stroke: #8aa0cf; stroke-width: 1.2; stroke-dasharray: 4 3; }
+      .h { font: 700 13px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1a1f26; }
+      .p { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #4b5563; }
+      .tag { font: 600 10.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #7c3b29; }
+      .line { stroke: #c9cbc5; stroke-width: 2; }
+    </style>
+  </defs>
+
+  <rect width="820" height="340" rx="8" class="bg"/>
+  <!-- subtle graph paper lines -->
+  <g class="grid">
+    <line x1="0" y1="60" x2="820" y2="60"/>
+    <line x1="0" y1="120" x2="820" y2="120"/>
+    <line x1="0" y1="180" x2="820" y2="180"/>
+    <line x1="0" y1="240" x2="820" y2="240"/>
+    <line x1="0" y1="300" x2="820" y2="300"/>
+  </g>
+
+  <text x="24" y="34" class="title">英汉数字词典与词义消歧（WSD）的五个演进阶段</text>
+  <text x="24" y="54" class="sub">从静态编者释义顺序，到统计频率排序，再到离线规则 + 云端/端侧语境融合</text>
+
+  <!-- Timeline spine -->
+  <line x1="48" y1="96" x2="772" y2="96" class="line"/>
+
+  <!-- Node 1 -->
+  <circle cx="96" cy="96" r="7" fill="#ffffff" stroke="#5b6470" stroke-width="2.5"/>
+  <text x="96" y="80" text-anchor="middle" class="era">1960s–1980s</text>
+  <rect x="24" y="118" width="144" height="196" rx="6" class="card"/>
+  <text x="36" y="142" class="h">纸质与语料库词典</text>
+  <text x="36" y="164" class="p">OALD / LDOCE /</text>
+  <text x="36" y="182" class="p">COBUILD 语料驱动</text>
+  <text x="36" y="206" class="p">· 人工按历史或教学</text>
+  <text x="36" y="224" class="p">  顺序排义项</text>
+  <text x="36" y="246" class="p">· 质量极高但版权</text>
+  <text x="36" y="264" class="p">  封闭、体积庞大</text>
+  <text x="36" y="298" class="tag">代表：牛津 / 柯林斯</text>
+
+  <!-- Node 2 -->
+  <circle cx="254" cy="96" r="7" fill="#ffffff" stroke="#5b6470" stroke-width="2.5"/>
+  <text x="254" y="80" text-anchor="middle" class="era">1990s–2000s</text>
+  <rect x="182" y="118" width="144" height="196" rx="6" class="card"/>
+  <text x="194" y="142" class="h">WordNet 与 MFS</text>
+  <text x="194" y="164" class="p">Princeton WordNet</text>
+  <text x="194" y="182" class="p">SemCor 义项频次</text>
+  <text x="194" y="206" class="p">· 确立“最常用义项”</text>
+  <text x="194" y="224" class="p">  强基线（MFS）</text>
+  <text x="194" y="246" class="p">· 星际译王 / MDX</text>
+  <text x="194" y="264" class="p">  离线查词普及</text>
+  <text x="194" y="298" class="tag">代表：StarDict / 欧路</text>
+
+  <!-- Node 3 -->
+  <circle cx="412" cy="96" r="7" fill="#ffffff" stroke="#5b6470" stroke-width="2.5"/>
+  <text x="412" y="80" text-anchor="middle" class="era">2010s</text>
+  <rect x="340" y="118" width="144" height="196" rx="6" class="card"/>
+  <text x="352" y="142" class="h">开源聚合词库</text>
+  <text x="352" y="164" class="p">ECDICT + BNC/COCA</text>
+  <text x="352" y="182" class="p">77 万词条免费开源</text>
+  <text x="352" y="206" class="p">· 零版权门槛，成为</text>
+  <text x="352" y="224" class="p">  国内插件事实底座</text>
+  <text x="352" y="246" class="p">· 痛点：古义前置、</text>
+  <text x="352" y="264" class="p">  脏标签、缺 AI 新词</text>
+  <text x="352" y="298" class="tag">代表：ECDICT / 沙拉</text>
+
+  <!-- Node 4 (Current) -->
+  <rect x="528" y="65" width="84" height="20" rx="10" fill="#a0523c"/>
+  <text x="570" y="79" text-anchor="middle" class="era-now">2024–2026</text>
+  <circle cx="570" cy="96" r="8" fill="#a0523c" stroke="#ffffff" stroke-width="2.5"/>
+  <rect x="498" y="118" width="144" height="196" rx="6" class="card-now"/>
+  <text x="510" y="142" class="h">离线优先混合漏斗</text>
+  <text x="510" y="164" class="p">构建期清洗 + 热冷拆</text>
+  <text x="510" y="182" class="p">分 + 本地规则消歧</text>
+  <text x="510" y="206" class="p">· O(1) 结构化 POS</text>
+  <text x="510" y="224" class="p">· 连字符与短语引擎</text>
+  <text x="510" y="246" class="p">· 按需云端 LLM 兜底</text>
+  <text x="510" y="264" class="p">  并记忆回填行内</text>
+  <text x="510" y="298" class="tag">LinguaMark 当前方案</text>
+
+  <!-- Node 5 (Future) -->
+  <circle cx="728" cy="96" r="7" fill="#eef2fa" stroke="#2747b8" stroke-width="2.5"/>
+  <text x="728" y="80" text-anchor="middle" class="era" style="fill:#2747b8">Next Gen</text>
+  <rect x="656" y="118" width="140" height="196" rx="6" class="card-future"/>
+  <text x="668" y="142" class="h">端侧模型 + 领域先验</text>
+  <text x="668" y="164" class="p">离线 LLM 批量重排</text>
+  <text x="668" y="182" class="p">3 万热词 MFS 义项</text>
+  <text x="668" y="206" class="p">· 页面领域自动感知</text>
+  <text x="668" y="224" class="p">  （科技/财经/医学）</text>
+  <text x="668" y="246" class="p">· Chrome Built-in AI</text>
+  <text x="668" y="264" class="p">  零成本端侧消歧</text>
+  <text x="668" y="298" class="tag" style="fill:#2747b8">演进方向</text>
+</svg>

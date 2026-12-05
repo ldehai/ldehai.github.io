@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350" role="img" aria-label="真实 Chromium 自动化实测：优化前后标注准确率对比">
+  <defs>
+    <style>
+      .bg { fill: #fafaf8; }
+      .title { font: 700 16px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1a1f26; }
+      .sub { font: 400 12px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5b6470; }
+      .axis { stroke: #d2d6dc; stroke-width: 1; }
+      .grid { stroke: #eceee9; stroke-width: 1; stroke-dasharray: 3 3; }
+      .lbl { font: 600 13px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1a1f26; }
+      .lbl-sub { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5b6470; }
+      .val-old { font: 700 12px ui-monospace, "SF Mono", Menlo, monospace; fill: #6b7280; }
+      .val-new { font: 700 12.5px ui-monospace, "SF Mono", Menlo, monospace; fill: #a0523c; }
+      .val-eval { font: 700 12.5px ui-monospace, "SF Mono", Menlo, monospace; fill: #2747b8; }
+      .tick { font: 400 11px ui-monospace, "SF Mono", Menlo, monospace; fill: #6b7280; }
+      .legend { font: 500 12px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #374151; }
+    </style>
+  </defs>
+
+  <rect width="820" height="350" rx="8" class="bg"/>
+  <text x="24" y="32" class="title">真实浏览器 A/B 实测：词典优化前后准确率对比</text>
+  <text x="24" y="52" class="sub">Playwright 加载真实 dist/ 扩展（CET-4 基线、纯离线词典、关闭 AI 消歧），对比 397f5bd 与 0ed06dd</text>
+
+  <!-- Legend -->
+  <rect x="24" y="68" width="12" height="12" rx="2" fill="#cbd0d6"/>
+  <text x="42" y="78" class="legend">优化前（397f5bd）</text>
+  <rect x="176" y="68" width="12" height="12" rx="2" fill="#a0523c"/>
+  <text x="194" y="78" class="legend">优化后专项回归（0ed06dd）</text>
+  <rect x="382" y="68" width="12" height="12" rx="2" fill="#2747b8"/>
+  <text x="400" y="78" class="legend">160 段 8 体裁盲测基线（eval-dict.mjs）</text>
+
+  <!-- Chart area: x from 250 to 750 (width 500 = 100%) -->
+  <g class="grid">
+    <line x1="250" y1="98" x2="250" y2="296"/>
+    <line x1="375" y1="98" x2="375" y2="296"/>
+    <line x1="500" y1="98" x2="500" y2="296"/>
+    <line x1="625" y1="98" x2="625" y2="296"/>
+    <line x1="750" y1="98" x2="750" y2="296"/>
+  </g>
+  <line x1="250" y1="296" x2="750" y2="296" class="axis"/>
+  <text x="250" y="314" text-anchor="middle" class="tick">0%</text>
+  <text x="375" y="314" text-anchor="middle" class="tick">25%</text>
+  <text x="500" y="314" text-anchor="middle" class="tick">50%</text>
+  <text x="625" y="314" text-anchor="middle" class="tick">75%</text>
+  <text x="750" y="314" text-anchor="middle" class="tick">100%</text>
+
+  <!-- Group 1: AI / LLM Blog -->
+  <text x="236" y="128" text-anchor="end" class="lbl">AI / LLM 博客专项</text>
+  <text x="236" y="145" text-anchor="end" class="lbl-sub">31 个新词/连字符/短语</text>
+  <rect x="250" y="112" width="64.5" height="18" rx="3" fill="#cbd0d6"/>
+  <text x="322" y="125" class="val-old">12.9% (4/31)</text>
+  <rect x="250" y="135" width="500" height="20" rx="3" fill="#a0523c"/>
+  <text x="742" y="149" text-anchor="end" class="val-new" style="fill:#ffffff">100% (31/31)  +87.1pp</text>
+
+  <!-- Group 2: News / Polysemy / -ings / Separable -->
+  <text x="236" y="198" text-anchor="end" class="lbl">新闻多义 / -ings / 短语</text>
+  <text x="236" y="215" text-anchor="end" class="lbl-sub">22 个 CET-6+ 目标词</text>
+  <rect x="250" y="182" width="136.5" height="18" rx="3" fill="#cbd0d6"/>
+  <text x="394" y="195" class="val-old">27.3% (6/22)</text>
+  <rect x="250" y="205" width="500" height="20" rx="3" fill="#a0523c"/>
+  <text x="742" y="219" text-anchor="end" class="val-new" style="fill:#ffffff">100% (22/22)  +72.7pp</text>
+
+  <!-- Group 3: 160-para Multi-genre Real Corpus Eval -->
+  <text x="236" y="266" text-anchor="end" class="lbl">160 段跨体裁真实盲测</text>
+  <text x="236" y="283" text-anchor="end" class="lbl-sub">8 体裁 · 266 标注目标</text>
+  <rect x="250" y="256" width="330.5" height="22" rx="3" fill="#2747b8"/>
+  <text x="588" y="271" class="val-eval">66.1% (115 对 / 55 错 / 4 误标)</text>
+
+  <text x="24" y="338" class="sub">说明：专项回归验证已知缺陷全部消除；160 段真实盲测诚实暴露剩余 55 个错误集中在“同词性多义排序”，为下阶段提供明确抓手。</text>
+</svg>

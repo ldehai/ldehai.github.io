@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 355" width="820" height="355" role="img" aria-label="四层词典质量持续验证金字塔">
+  <defs>
+    <style>
+      .bg { fill: #fafaf8; }
+      .title { font: 700 16px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1a1f26; }
+      .sub { font: 400 12px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5b6470; }
+      .tier-num { font: 700 11.5px ui-monospace, "SF Mono", Menlo, monospace; fill: #ffffff; }
+      .tier-name { font: 700 13.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1a1f26; }
+      .tier-desc { font: 400 12px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #4b5563; }
+      .cmd { font: 600 11px ui-monospace, "SF Mono", Menlo, monospace; fill: #a0523c; }
+    </style>
+  </defs>
+
+  <rect width="820" height="355" rx="8" class="bg"/>
+  <text x="24" y="32" class="title">四层词典质量验证体系（npm / bun 一键回归，防“修一个坏十个”）</text>
+  <text x="24" y="52" class="sub">从毫秒级构建期静态门禁，到真实浏览器 160 段跨体裁盲测，层层兜底</text>
+
+  <!-- Layer 4 (Top): Real Corpus Eval -->
+  <polygon points="150,78 290,78 320,136 120,136" fill="#2747b8" opacity="0.92"/>
+  <text x="220" y="103" text-anchor="middle" class="tier-num">L4 真实语料盲测</text>
+  <text x="220" y="122" text-anchor="middle" class="tier-num" style="font-weight:400;font-size:11px">~14s · 160 段</text>
+  <line x1="322" y1="107" x2="364" y2="107" stroke="#2747b8" stroke-width="1.4"/>
+  <text x="374" y="96" class="tier-name">跨 8 体裁真实语料基线对比（新闻/科技/产品/科学/商业…）</text>
+  <text x="374" y="114" class="tier-desc">跑真实扩展统计准确率、误标、漏标，对比 baseline.json 退化即阻断</text>
+  <text x="374" y="131" class="cmd">scripts/eval-dict.mjs --check · 当前基线 66.1% (115 对 / 55 错)</text>
+
+  <!-- Layer 3: Real Chromium E2E -->
+  <polygon points="116,144 324,144 354,202 86,202" fill="#a0523c" opacity="0.92"/>
+  <text x="220" y="169" text-anchor="middle" class="tier-num">L3 浏览器 E2E</text>
+  <text x="220" y="188" text-anchor="middle" class="tier-num" style="font-weight:400;font-size:11px">~44s · 60 用例</text>
+  <line x1="356" y1="173" x2="364" y2="173" stroke="#a0523c" stroke-width="1.4"/>
+  <text x="374" y="162" class="tier-name">Playwright 真实扩展端到端与 CDP 性能回归</text>
+  <text x="374" y="180" class="tier-desc">验证 Apple 卡片/Newsroom、X 长文、不闪烁重绘、回填记忆与懒加载</text>
+  <text x="374" y="197" class="cmd">scripts/verify.mjs · 60/60 真实 Chromium 用例</text>
+
+  <!-- Layer 2: Unit & Polysemy Benchmark -->
+  <polygon points="82,210 358,210 388,268 52,268" fill="#3b6e57" opacity="0.92"/>
+  <text x="220" y="235" text-anchor="middle" class="tier-num">L2 单元测试与多义基准</text>
+  <text x="220" y="254" text-anchor="middle" class="tier-num" style="font-weight:400;font-size:11px">~1.2s · 75 断言</text>
+  <line x1="390" y1="239" x2="404" y2="239" stroke="#3b6e57" stroke-width="1.4"/>
+  <text x="414" y="228" class="tier-name">25 句多义词对照 + 词形还原 + 复合词/短语单测</text>
+  <text x="414" y="246" class="tier-desc">覆盖 novel/grave/harbor 词性反转、-ies/-ings、可分离短语与脚注过滤</text>
+  <text x="414" y="263" class="cmd">scripts/run-tests.mjs · 25 suites / 75 tests</text>
+
+  <!-- Layer 1 (Base): Build-time Quality Gate -->
+  <polygon points="48,276 392,276 420,334 20,334" fill="#4b5563" opacity="0.94"/>
+  <text x="220" y="301" text-anchor="middle" class="tier-num">L1 构建期零脏数据门禁</text>
+  <text x="220" y="320" text-anchor="middle" class="tier-num" style="font-weight:400;font-size:11px">~2s · 79,545 词条全扫</text>
+  <line x1="422" y1="305" x2="434" y2="305" stroke="#4b5563" stroke-width="1.4"/>
+  <text x="444" y="294" class="tier-name">构建脚本强校验，脏数据禁止进入产物</text>
+  <text x="444" y="312" class="tier-desc">拦截无中文、标签泄露、纯 abbr、重叠与悬空变形</text>
+  <text x="444" y="329" class="cmd">scripts/gen-dict.mjs · Fail-Fast Quality Gate</text>
+</svg>

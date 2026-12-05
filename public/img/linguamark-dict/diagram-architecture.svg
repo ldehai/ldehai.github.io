@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 430" width="820" height="430" role="img" aria-label="LinguaMark 三层离线优先混合词典与消歧架构图">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8b929a"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a0523c"/>
+    </marker>
+    <style>
+      .bg { fill: #fafaf8; }
+      .title { font: 700 16px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1a1f26; }
+      .sub { font: 400 12px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5b6470; }
+      .layer-label { font: 700 12px ui-monospace, "SF Mono", Menlo, monospace; fill: #ffffff; }
+      .box { fill: #ffffff; stroke: #d5d8d2; stroke-width: 1.2; }
+      .box-accent { fill: #fdf6f3; stroke: #a0523c; stroke-width: 1.5; }
+      .box-blue { fill: #f3f6fc; stroke: #2747b8; stroke-width: 1.3; }
+      .h { font: 700 13px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1a1f26; }
+      .p { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #4b5563; }
+      .badge { font: 600 11px ui-monospace, "SF Mono", Menlo, monospace; fill: #3b6e57; }
+      .badge-warn { font: 600 11px ui-monospace, "SF Mono", Menlo, monospace; fill: #a0523c; }
+    </style>
+  </defs>
+
+  <rect width="820" height="430" rx="8" class="bg"/>
+  <text x="24" y="32" class="title">LinguaMark 三层离线优先词典与消歧架构</text>
+  <text x="24" y="52" class="sub">把 90% 的高频词义与形态问题压在构建期和毫秒级本地推理，仅把真正的语境歧义交给按需 AI</text>
+
+  <!-- LAYER 0: Build-time -->
+  <rect x="24" y="72" width="772" height="96" rx="8" fill="#f2f3ef" stroke="#dcded9"/>
+  <rect x="34" y="82" width="136" height="22" rx="4" fill="#4b5563"/>
+  <text x="102" y="97" text-anchor="middle" class="layer-label">BUILD-TIME 离线构建</text>
+  <text x="184" y="97" class="badge">scripts/gen-dict.mjs · 零运行时开销</text>
+
+  <rect x="36" y="112" width="174" height="44" rx="5" class="box"/>
+  <text x="46" y="131" class="h">1. ECDICT 脏数据清洗</text>
+  <text x="46" y="148" class="p">清标签 / 补卡[路里] / 去缩写</text>
+
+  <line x1="210" y1="134" x2="228" y2="134" stroke="#8b929a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="232" y="112" width="178" height="44" rx="5" class="box"/>
+  <text x="242" y="131" class="h">2. 现代与 AI 新词覆盖</text>
+  <text x="242" y="148" class="p">2022–2026 AI / 复合词 / -ings</text>
+
+  <line x1="410" y1="134" x2="428" y2="134" stroke="#8b929a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="432" y="112" width="174" height="44" rx="5" class="box"/>
+  <text x="442" y="131" class="h">3. 预提取结构化 posMap</text>
+  <text x="442" y="148" class="p">截断前提取 {n,v,a,r} 简释</text>
+
+  <line x1="606" y1="134" x2="624" y2="134" stroke="#8b929a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="628" y="112" width="156" height="44" rx="5" class="box-accent"/>
+  <text x="638" y="131" class="h">4. 质量门禁 &amp; 热冷拆分</text>
+  <text x="638" y="148" class="p">Hot 2.85MB / Full 4.02MB</text>
+
+  <!-- Down arrow -->
+  <line x1="410" y1="168" x2="410" y2="192" stroke="#a0523c" stroke-width="1.8" marker-end="url(#arrow-accent)"/>
+
+  <!-- LAYER 1: Content Script Local Runtime -->
+  <rect x="24" y="196" width="772" height="114" rx="8" fill="#fdf6f3" stroke="#e4c6ba"/>
+  <rect x="34" y="206" width="156" height="22" rx="4" fill="#a0523c"/>
+  <text x="112" y="221" text-anchor="middle" class="layer-label">RUNTIME 本地引擎（0ms）</text>
+  <text x="204" y="221" class="badge-warn">中文/登录页 0 加载 · 英文页仅加载 Hot 词库</text>
+
+  <rect x="36" y="238" width="176" height="58" rx="5" class="box"/>
+  <text x="46" y="257" class="h">DOM 正文与分词过滤</text>
+  <text x="46" y="274" class="p">支持正文 div / 过滤脚注 sup</text>
+  <text x="46" y="289" class="p">连字符整词命中 / 跳专有名词</text>
+
+  <line x1="212" y1="267" x2="230" y2="267" stroke="#a0523c" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+
+  <rect x="234" y="238" width="178" height="58" rx="5" class="box"/>
+  <text x="244" y="257" class="h">词形还原 &amp; 短语引擎</text>
+  <text x="244" y="274" class="p">-ies 双拼写优选 / -ings 保护</text>
+  <text x="244" y="289" class="p">可分离短语 turn it down</text>
+
+  <line x1="412" y1="267" x2="430" y2="267" stroke="#a0523c" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+
+  <rect x="434" y="238" width="176" height="58" rx="5" class="box"/>
+  <text x="444" y="257" class="h">规则词性 + O(1) posMap</text>
+  <text x="444" y="274" class="p">上下文句法推导 n / v / adj</text>
+  <text x="444" y="289" class="p">熟词僻义（novel / grave）</text>
+
+  <line x1="610" y1="267" x2="628" y2="267" stroke="#a0523c" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+
+  <rect x="632" y="238" width="152" height="58" rx="5" class="box"/>
+  <text x="642" y="257" class="h">行内渲染 &amp; 防闪烁</text>
+  <text x="642" y="274" class="p">CSS Highlight API 零重排</text>
+  <text x="642" y="289" class="p">局部段落重绘 + 密度控制</text>
+
+  <!-- Down arrow -->
+  <line x1="410" y1="310" x2="410" y2="334" stroke="#2747b8" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- LAYER 2: On-demand AI -->
+  <rect x="24" y="338" width="772" height="72" rx="8" fill="#f3f6fc" stroke="#c8d5f0"/>
+  <rect x="34" y="348" width="156" height="22" rx="4" fill="#2747b8"/>
+  <text x="112" y="363" text-anchor="middle" class="layer-label">ON-DEMAND 云端兜底</text>
+  <text x="204" y="363" class="sub" style="fill:#2747b8;font-weight:600">仅在用户点击词卡 / 主动开启 AI 消歧时触发，保护隐私与费用</text>
+
+  <text x="38" y="394" class="p">Background 共享全量 7.9 万词库查词 → LLM 结合原句返回精准语境义 → <tspan font-weight="700" fill="#1a1f26">同步回填行内释义并写入 resolvedGlosses 缓存</tspan>（滚动重绘不再回退）</text>
+</svg>
