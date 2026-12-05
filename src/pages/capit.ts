@@ -1,4 +1,4 @@
-import { html, type SafeHtml } from '../lib/html.ts';
+import { html, raw, type SafeHtml } from '../lib/html.ts';
 import { layout } from '../templates/layout.ts';
 
 const IMG = '/works/capit';
@@ -247,7 +247,7 @@ export function capitPage(): SafeHtml {
       </div>
       <div class="cp-spec-item">
         <p class="cp-spec-value">开源透明</p>
-        <p>全部代码以 MIT 协议开源，无联网上传、无账号登录，截图文件只在你的 Mac 本地流转。</p>
+        <p>全部代码以 MIT 协议开源，无联网上传、无账号登录，截图文件只在你的 Mac 本地流转。详见<a href="/works/capit/privacy/">隐私政策</a>。</p>
       </div>
     </div>
   </div>
@@ -306,5 +306,23 @@ nsh package --target macos -o dist</code></pre>
   </div>
 </section>
 `
+  );
+}
+
+/** Public privacy policy for the Mac App Store listing. */
+export function capitPrivacyPage(bodyHtml: string): SafeHtml {
+  return layout(
+    {
+      path: '/works/capit/privacy/',
+      title: 'Capit 隐私政策',
+      description: 'Capit macOS 截图工具的隐私政策：不联网、不收集任何数据，截图和历史记录只保存在本地 Mac 上。',
+      section: '/works/',
+    },
+    html`
+<article class="wrap post">
+  <p class="cp-privacy-crumb"><a href="/works/capit/">Capit</a></p>
+  <header class="post-header"><h1>Capit 隐私政策 / Privacy Policy</h1></header>
+  <div class="prose">${raw(bodyHtml)}</div>
+</article>`
   );
 }

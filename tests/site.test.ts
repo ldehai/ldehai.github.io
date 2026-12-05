@@ -153,6 +153,9 @@ describe('build output', () => {
     expect(page).toContain('/works/capit/main-dark.png');
     expect(page).toContain('/works/capit/settings.png');
     expect(page).toContain('/works/capit/countdown-hud.png');
+    expect(page).toContain('href="/works/capit/privacy/"');
+    expect(read('works/capit/privacy/index.html')).toContain('Capit 隐私政策');
+    expect(read('sitemap.xml')).toContain('<loc>https://ldehai.com/works/capit/privacy/</loc>');
   });
 
   test('miKago and vessel pages are linked from /works/ and ship their recordings', () => {
