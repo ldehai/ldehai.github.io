@@ -45,15 +45,35 @@ export function parseFrontMatter(source: string): { data: FrontMatter; body: str
   return { data, body: source.slice(match[0].length) };
 }
 
-/** Plain-text excerpt from Markdown (first paragraph-ish text, markup stripped) */
-export function excerpt(markdown: string, maxChars = 120): string {
-  const text = markdown
+const HTML_ENTITIES: Record<string, string> = {
+  '&hellip;': '…',
+  '&nbsp;': ' ',
+  '&amp;': '&',
+  '&lt;': '<',
+  '&gt;': '>',
+  '&quot;': '"',
+  '&#39;': "'",
+};
+
+/** Strips Markdown and HTML markup into clean plain text for excerpts and length checks. */
+export function plainTextFromMarkdown(markdown: string): string {
+  return markdown
+    .replace(/<!--[\s\S]*?-->/g, ' ')
     .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/<figure[\s\S]*?<\/figure>/gi, ' ')
     .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/<[^>]+>/g, ' ')
     .replace(/^#+\s.*$/gm, ' ')
-    .replace(/[`*_>#-]/g, ' ')
+    .replace(/^\s*(?:>+|[-*+]\s+|\d+\.\s+)/gm, ' ')
+    .replace(/(\*\*|__|~~|[`*_])/g, '')
+    .replace(/&(?:hellip|nbsp|amp|lt|gt|quot|#39);/g, (m) => HTML_ENTITIES[m] ?? m)
     .replace(/\s+/g, ' ')
     .trim();
-  return text.length > maxChars ? `${text.slice(0, maxChars)}…` : text;
+}
+
+/** Plain-text excerpt from Markdown (first paragraph-ish text, markup stripped) */
+export function excerpt(markdown: string, maxChars = 150): string {
+  const text = plainTextFromMarkdown(markdown);
+  return text.length > maxChars ? `${text.slice(0, maxChars).trimEnd()}…` : text;
 }

@@ -58,6 +58,7 @@ export async function build(outDir = path.join(ROOT, 'dist')): Promise<BuildResu
   // Browser scripts are written in TS and bundled per page
   const bundle = await Bun.build({
     entrypoints: [
+      path.join(ROOT, 'src/client/blog-expand.ts'),
       path.join(ROOT, 'src/client/linguamark-demo.ts'),
       path.join(ROOT, 'src/client/linguamark-guide.ts'),
     ],

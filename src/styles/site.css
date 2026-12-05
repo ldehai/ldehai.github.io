@@ -315,35 +315,116 @@ h3 {
   list-style: none;
   margin: 0;
   padding: 0;
+  min-width: 0;
 }
 
 .post-list li {
   display: grid;
-  grid-template-columns: 7rem 1fr;
+  grid-template-columns: 7rem minmax(0, 1fr);
   gap: 1rem;
-  padding: 0.85rem 0;
+  padding: 1.15rem 0;
   border-bottom: 1px solid var(--hairline);
 }
 
 .post-list time {
   color: var(--graphite);
   font-size: var(--step--1);
-  padding-top: 0.15em;
+  padding-top: 0.2em;
+  white-space: nowrap;
 }
 
-.post-list a {
+.post-item-body {
+  min-width: 0;
+}
+
+.post-item-title {
+  margin: 0;
+  font-size: var(--step-0);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.post-item-title a {
   color: var(--ink);
   text-decoration: none;
 }
 
-.post-list a:hover {
+.post-item-title a:hover {
   color: var(--link);
   text-decoration: underline;
 }
 
+.post-excerpt {
+  margin: 0.45rem 0 0;
+  max-width: var(--measure);
+  color: var(--graphite);
+  font-size: 0.94rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.post-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-top: 0.6rem;
+  font-size: var(--step--1);
+}
+
+.post-toggle {
+  padding: 0.12rem 0.7rem;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--link);
+  font: inherit;
+  cursor: pointer;
+  line-height: 1.5;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.post-toggle:hover {
+  border-color: var(--link);
+  background: var(--surface);
+}
+
+.post-toggle:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.post-permalink {
+  color: var(--graphite);
+  text-decoration: none;
+}
+
+.post-permalink:hover {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+.post-full {
+  margin-top: 1.1rem;
+  padding-top: 1.1rem;
+  max-width: var(--measure);
+  border-top: 1px dashed var(--hairline);
+}
+
+.post-collapse-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-top: 1.75rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--hairline);
+  font-size: var(--step--1);
+}
+
 .year-group {
   display: grid;
-  grid-template-columns: 7rem 1fr;
+  grid-template-columns: 7rem minmax(0, 1fr);
   gap: 1rem;
   border-top: 1px solid var(--ink);
 }
@@ -354,12 +435,12 @@ h3 {
 
 .year {
   margin: 0;
-  padding-top: 0.75rem;
+  padding-top: 1rem;
   font-size: var(--step-1);
 }
 
 .year-group .post-list li {
-  grid-template-columns: 6rem 1fr;
+  grid-template-columns: 6rem minmax(0, 1fr);
 }
 
 .year-group .post-list li:last-child {

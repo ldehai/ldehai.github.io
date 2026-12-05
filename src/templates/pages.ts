@@ -48,12 +48,27 @@ function postList(posts: Post[], groupByYear: boolean): SafeHtml {
 }
 
 function postItem(post: Post): SafeHtml {
-  return html`<li><time datetime="${post.date}">${post.date}</time><a href="${post.url}">${post.title}</a></li>`;
+  return html`<li class="post-item">
+    <time datetime="${post.date}">${post.date}</time>
+    <div class="post-item-body">
+      <h3 class="post-item-title"><a href="${post.url}">${post.title}</a></h3>
+      ${post.summary ? html`<p class="post-excerpt">${post.summary}</p>` : ''}
+      ${
+        post.hasMore
+          ? html`<div class="post-actions">
+        <button type="button" class="post-toggle" data-post-url="${post.url}" aria-expanded="false">显示全部</button>
+        <a class="post-permalink" href="${post.url}">独立页</a>
+      </div>
+      <div class="post-full prose" hidden></div>`
+          : ''
+      }
+    </div>
+  </li>`;
 }
 
 export function homePage(works: Work[], posts: Post[]): SafeHtml {
   return layout(
-    { path: '/', fullTitle: site.title, bodyClass: 'page-home' },
+    { path: '/', fullTitle: site.title, bodyClass: 'page-home', scripts: ['/scripts/blog-expand.js'] },
     html`
 <section class="intro wrap">
   <h1 class="intro-name">Andy</h1>
@@ -96,11 +111,17 @@ export function worksPage(works: Work[]): SafeHtml {
 
 export function blogPage(posts: Post[]): SafeHtml {
   return layout(
-    { path: '/blog/', title: '文章', section: '/blog/', description: '技术笔记：iOS、Android、Python、MongoDB 等。' },
+    {
+      path: '/blog/',
+      title: '文章',
+      section: '/blog/',
+      description: '技术笔记与项目复盘：浏览器插件、词典工程、系统与移动端开发等。',
+      scripts: ['/scripts/blog-expand.js'],
+    },
     html`
 <section class="wrap page-head">
   <h1>文章</h1>
-  <p class="page-lede">早年写的技术笔记，按年份排列。</p>
+  <p class="page-lede">技术笔记与项目复盘，按年份排列。</p>
 </section>
 <section class="wrap section">${postList(posts, true)}</section>`
   );

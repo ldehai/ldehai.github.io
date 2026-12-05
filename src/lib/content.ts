@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { excerpt, parseFrontMatter, renderMarkdown } from './markdown.ts';
+import { excerpt, parseFrontMatter, plainTextFromMarkdown, renderMarkdown } from './markdown.ts';
 
 export interface Post {
   title: string;
@@ -13,6 +13,8 @@ export interface Post {
   url: string;
   tags: string[];
   summary: string;
+  /** True when the full post contains more text/media than `summary` */
+  hasMore: boolean;
   html: string;
 }
 
@@ -30,6 +32,10 @@ export function loadPosts(dir: string): Post[] {
       const date = dateTime.slice(0, 10);
       const time = /\d{2}:\d{2}(:\d{2})?/.exec(dateTime)?.[0] ?? '00:00:00';
       const [y, m, d] = date.split('-');
+      const summary = excerpt(body);
+      const html = renderMarkdown(body);
+      const plainLen = plainTextFromMarkdown(body).length;
+      const hasRichBlock = /<(?:h[2-6]|pre|img|table|blockquote|ul|ol)\b/i.test(html);
       return {
         title: data.title || slug,
         date,
@@ -37,8 +43,9 @@ export function loadPosts(dir: string): Post[] {
         slug,
         url: `/${y}/${m}/${d}/${slug}.html`,
         tags: (data.tags || '').split(/\s+/).filter(Boolean),
-        summary: excerpt(body),
-        html: renderMarkdown(body),
+        summary,
+        hasMore: plainLen > summary.length || hasRichBlock,
+        html,
       } satisfies Post;
     });
   return posts.sort((a, b) => b.isoDateTime.localeCompare(a.isoDateTime));

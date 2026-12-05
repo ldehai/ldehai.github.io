@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { build } from '../src/build.ts';
 import { escapeHtml, html, raw } from '../src/lib/html.ts';
-import { parseFrontMatter } from '../src/lib/markdown.ts';
+import { excerpt, parseFrontMatter } from '../src/lib/markdown.ts';
 import { DEMO_PARAGRAPHS, DEMO_WORDS, parseDemoParagraph } from '../src/pages/linguamark-data.ts';
 
 /** Permalinks the old Jekyll site served; they are linked from elsewhere and must keep working */
@@ -175,6 +175,17 @@ describe('build output', () => {
       expect((page.match(/prefers-reduced-motion: reduce/g) ?? []).length).toBeGreaterThanOrEqual(1);
     }
   });
+  test('home and blog pages show post excerpts and ship the inline expand script', () => {
+    expect(resolves('/scripts/blog-expand.js')).toBe(true);
+    for (const rel of ['index.html', 'blog/index.html']) {
+      const page = read(rel);
+      expect(page, rel).toContain('/scripts/blog-expand.js');
+      expect((page.match(/class="post-excerpt"/g) ?? []).length, rel).toBeGreaterThanOrEqual(5);
+      expect((page.match(/class="post-toggle"/g) ?? []).length, rel).toBeGreaterThanOrEqual(4);
+      expect(page, rel).not.toContain('<! more');
+      expect(page, rel).not.toContain('&lt;blockquote');
+    }
+  });
 });
 
 describe('LinguaMark demo data', () => {
@@ -206,5 +217,11 @@ describe('templating helpers', () => {
     expect(data.date).toBe('2018-04-15 15:50:00');
     expect(body).toBe('正文');
     expect(parseFrontMatter('no front matter').body).toBe('no front matter');
+  });
+
+  test('excerpt strips HTML comments, tags, bold spacing and decodes entities cleanly', () => {
+    expect(excerpt('挖个坑，准备写教程\n<!--more-->')).toBe('挖个坑，准备写教程');
+    expect(excerpt('<blockquote>一天冷似一天</blockquote>\n正文开始')).toBe('一天冷似一天 正文开始');
+    expect(excerpt('**加粗重点**和&hellip;省略')).toBe('加粗重点和…省略');
   });
 });
