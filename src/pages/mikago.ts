@@ -124,7 +124,7 @@ export function mikagoPage(): SafeHtml {
     },
     html`
 <section class="wrap pp-hero">
-  <p class="pp-crumb"><a href="/works/">作品</a></p>
+  <p class="pp-crumb"><a href="/works/">项目</a></p>
   <h1 class="pp-title">miKago</h1>
   <p class="pp-lede">用 Go 写的迷你 Kafka。一个二进制文件就是一个 broker，标准 Kafka 客户端直接连。</p>
   <p class="pp-sub">内置 Raft 共识，不需要 ZooKeeper，也不需要 JVM；核心只用 Go 标准库。开源，开发中。</p>

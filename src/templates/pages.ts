@@ -149,8 +149,8 @@ export function homePage(works: Work[], posts: Post[]): SafeHtml {
 
 <section class="wrap section" aria-labelledby="works-title">
   <div class="section-head">
-    <h2 id="works-title">精选作品</h2>
-    <a href="/works/">全部 ${works.length} 个作品</a>
+    <h2 id="works-title">精选项目</h2>
+    <a href="/works/">全部 ${works.length} 个项目</a>
   </div>
   <div class="home-works-grid">${featuredWorks.map(homeWorkCard)}</div>
   ${
@@ -161,7 +161,7 @@ export function homePage(works: Work[], posts: Post[]): SafeHtml {
       const sep = idx > 0 ? ' · ' : '';
       return href ? html`${sep}<a href="${href}">${w.name}</a>` : html`${sep}<span>${w.name}</span>`;
     })}</p>
-    <a href="/works/">进入作品展厅 →</a>
+    <a href="/works/">查看全部项目 →</a>
   </div>`
       : ''
   }
@@ -169,7 +169,7 @@ export function homePage(works: Work[], posts: Post[]): SafeHtml {
 
 <section class="wrap section" aria-labelledby="posts-title">
   <div class="section-head">
-    <h2 id="posts-title">最近文章</h2>
+    <h2 id="posts-title">最近博客</h2>
     <a href="/blog/">全部 ${posts.length} 篇</a>
   </div>
   ${postList(posts.slice(0, 5), false)}
@@ -184,13 +184,13 @@ export function worksPage(works: Work[]): SafeHtml {
   const incubating = works.filter((w) => w.status !== '已发布' && !w.preview);
   const wipCount = works.length - published.length;
   return layout(
-    { path: '/works/', title: '作品', section: '/works/', description: '我做的工具和系统项目：浏览器插件、macOS 效率工具、AI Agent 沙箱与分布式基础设施。' },
+    { path: '/works/', title: '项目', section: '/works/', description: '我做的工具和系统项目：浏览器插件、macOS 效率工具、AI Agent 沙箱与分布式基础设施。' },
     html`
 <section class="wrap page-head">
-  <h1>作品</h1>
+  <h1>项目</h1>
   <p class="page-lede">自己需要、也天天在用的工具与系统项目。已发布的可以直接安装使用，其余仍在持续打磨。</p>
-  <p class="works-summary-bar" aria-label="作品概览">
-    <span>共 ${works.length} 个作品</span>
+  <p class="works-summary-bar" aria-label="项目概览">
+    <span>共 ${works.length} 个项目</span>
     <span class="works-summary-sep" aria-hidden="true">·</span>
     <span class="work-status is-live">${published.length} 个已发布</span>
     <span class="works-summary-sep" aria-hidden="true">·</span>
@@ -240,14 +240,14 @@ export function blogPage(posts: Post[]): SafeHtml {
   return layout(
     {
       path: '/blog/',
-      title: '文章',
+      title: '博客',
       section: '/blog/',
-      description: '技术笔记与项目复盘：浏览器插件、词典工程、系统与移动端开发等。',
+      description: '技术博客与项目复盘：浏览器插件、词典工程、系统与移动端开发等。',
       scripts: ['/scripts/blog-expand.js'],
     },
     html`
 <section class="wrap page-head">
-  <h1>文章</h1>
+  <h1>博客</h1>
   <p class="page-lede">技术笔记与项目复盘，按年份排列。</p>
 </section>
 <section class="wrap section">${postList(posts, true)}</section>`
@@ -272,7 +272,7 @@ export function postPage(post: Post, newer?: Post, older?: Post): SafeHtml {
     }</p>
   </header>
   <div class="prose">${raw(post.html)}</div>
-  <nav class="post-nav" aria-label="相邻文章">
+  <nav class="post-nav" aria-label="相邻博客">
     ${newer ? html`<a rel="next" href="${newer.url}"><span>较新</span>${newer.title}</a>` : html`<span></span>`}
     ${older ? html`<a rel="prev" href="${older.url}"><span>较早</span>${older.title}</a>` : ''}
   </nav>
@@ -297,7 +297,7 @@ export function notFoundPage(): SafeHtml {
     html`
 <section class="wrap page-head">
   <h1>这个页面不存在</h1>
-  <p class="page-lede">链接可能已经失效。可以从<a href="/">首页</a>进入，或者看看<a href="/blog/">全部文章</a>。</p>
+  <p class="page-lede">链接可能已经失效。可以从<a href="/">首页</a>进入，或者看看<a href="/blog/">全部博客</a>。</p>
 </section>`
   );
 }

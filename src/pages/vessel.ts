@@ -130,7 +130,7 @@ export function vesselPage(): SafeHtml {
     },
     html`
 <section class="wrap pp-hero">
-  <p class="pp-crumb"><a href="/works/">作品</a></p>
+  <p class="pp-crumb"><a href="/works/">项目</a></p>
   <h1 class="pp-title">vessel</h1>
   <p class="pp-lede">给 AI Agent 用的沙箱运行时。每个会话一台 microVM，从快照恢复只要几十毫秒。</p>
   <p class="pp-sub">Go 写的单个静态二进制，可以自己部署，支持 x86_64 和 arm64。开源，开发中。</p>

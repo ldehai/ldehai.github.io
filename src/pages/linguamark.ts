@@ -47,7 +47,7 @@ export function linguamarkPage(): SafeHtml {
     },
     html`
 <section class="lm-hero wrap">
-  <p class="lm-crumb"><a href="/works/">作品</a></p>
+  <p class="lm-crumb"><a href="/works/">项目</a></p>
   <h1 class="lm-title">LinguaMark</h1>
   <p class="lm-lede">读英文网页时，把译文和生词释义放在原文旁边。</p>
   <p class="lm-sub">Chrome 和 Edge 浏览器插件。装好后打开英文文章，难词后面会自动出现简短的中文释义；需要时一键显示整段译文。免费可用，也可以接入 DeepSeek、Gemini 等大模型。</p>
